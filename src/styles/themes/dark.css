@@ -1,0 +1,20 @@
+html[data-theme='dark'] {
+  --bg: #171c22;
+  --bg-fx: #2a4e57;
+  --panel: #1f252c;
+  --panel-2: #262d36;
+  --panel-3: #313a45;
+  --ink: #eff3f8;
+  --muted: #a8b3c0;
+  --line: #3b4653;
+  --hover: #313946;
+  --accent: #2ca58d;
+  --accent-strong: #1a7b67;
+  --accent-soft: #1e3b3a;
+  --accent-ink: #9af5e6;
+  --accent-ink-strong: #f2fffb;
+  --panel-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  --scroll-track: #2f3945;
+  --scroll-thumb: #2ca58d;
+  --scroll-thumb-hover: #1f8a75;
+}

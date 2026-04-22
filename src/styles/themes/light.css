@@ -1,0 +1,20 @@
+html[data-theme='light'] {
+  --bg: #f5f2ea;
+  --bg-fx: #d5d7a5;
+  --panel: #fffdf8;
+  --panel-2: #f3efe4;
+  --panel-3: #e6dece;
+  --ink: #1f1d18;
+  --muted: #665f52;
+  --line: #d8cfbd;
+  --hover: #e9dfcc;
+  --accent: #1f7a63;
+  --accent-strong: #124f40;
+  --accent-soft: #d5efe8;
+  --accent-ink: #155645;
+  --accent-ink-strong: #f4fffb;
+  --panel-shadow: 0 15px 30px rgba(35, 26, 13, 0.08);
+  --scroll-track: #ddd4c4;
+  --scroll-thumb: #1f7a63;
+  --scroll-thumb-hover: #124f40;
+}
