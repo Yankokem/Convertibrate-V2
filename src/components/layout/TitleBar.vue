@@ -6,11 +6,23 @@ const route = useRoute()
 const maximized = ref(false)
 
 const title = computed(() => {
+  if (route.path === '/') {
+    return 'Convertibrate Workspace'
+  }
   if (route.path === '/converter/local') {
-    return 'File Converter'
+    return 'Video & Audio Transcoder'
   }
   if (route.path === '/converter/youtube') {
-    return 'YouTube Converter'
+    return 'YouTube MP3/MP4 Downloader'
+  }
+  if (route.path === '/converter/image-converter') {
+    return 'Image Format Converter'
+  }
+  if (route.path === '/converter/image-to-pdf') {
+    return 'Image to PDF Document'
+  }
+  if (route.path === '/converter/word-to-pdf') {
+    return 'Word to PDF Document'
   }
   if (route.path === '/history') {
     return 'Run History'
@@ -18,7 +30,7 @@ const title = computed(() => {
   if (route.path === '/settings') {
     return 'App Settings'
   }
-  return 'Converter Console'
+  return 'Convertibrate Console'
 })
 
 const refreshWindowState = async (): Promise<void> => {
@@ -44,7 +56,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <header class="titlebar" @dblclick="toggleMaximize">
+  <header class="titlebar" @dblclick="route.path !== '/' ? toggleMaximize() : undefined">
     <div class="title-wrap">
       <h2>{{ title }}</h2>
       <slot />
@@ -53,6 +65,7 @@ onMounted(async () => {
     <div class="window-controls">
       <button type="button" class="ctrl" aria-label="Minimize" @click.stop="minimizeWindow">-</button>
       <button
+        v-if="route.path !== '/'"
         type="button"
         class="ctrl"
         :aria-label="maximized ? 'Restore' : 'Maximize'"

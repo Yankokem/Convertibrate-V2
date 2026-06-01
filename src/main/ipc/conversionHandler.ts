@@ -11,11 +11,17 @@ import {
   type LocalRunJobInput,
   type LocalRunRequest,
   type PreviewRequest,
+  type ImageToPdfRequest,
+  type WordToPdfRequest,
+  type ImageConverterRequest,
 } from '../../shared/ipc'
 import { runLocalConversion, loadPreviewData } from '../services/ffmpeg.service'
 import { appendHistory, getSettings } from '../services/settings.service'
 import { getToolsStatus, resolveTools } from '../services/tools.service'
 import { ACCEPTED_INPUT_EXTENSIONS } from '../services/validator.service'
+import { runImageToPdf } from '../services/imageToPdf.service'
+import { runWordToPdf } from '../services/wordToPdf.service'
+import { runImageConverter } from '../services/imageConverter.service'
 import { resolveOutputPaths } from './outputResolver'
 import { beginRun, cancelRun, emitConversionEvent, finishRun } from './runtime'
 
@@ -47,7 +53,7 @@ async function collectMediaFiles(root: string): Promise<string[]> {
 }
 
 function buildHistoryEntry(params: {
-  mode: 'local'
+  mode: any
   outputDir: string
   summary: ConversionDoneEvent['summary']
   jobs: ConversionDoneEvent['jobs']
@@ -67,12 +73,12 @@ export function registerConversionHandlers(): void {
     return getToolsStatus(getSettings())
   })
 
-  ipcMain.handle(IPC.PICK_LOCAL_FILES, async (event) => {
+  ipcMain.handle(IPC.PICK_LOCAL_FILES, async (event, filters?: Array<{ name: string; extensions: string[] }>) => {
     const ownerWindow = BrowserWindow.fromWebContents(event.sender) ?? undefined
     const openOptions: OpenDialogOptions = {
-      title: 'Select video files',
+      title: 'Select files',
       properties: ['openFile', 'multiSelections'],
-      filters: [
+      filters: filters || [
         {
           name: 'Video Files',
           extensions: ['avi', 'mov', 'mkv', 'mp4'],
@@ -254,7 +260,193 @@ export function registerConversionHandlers(): void {
     return { accepted: true as const }
   })
 
+  ipcMain.handle(IPC.IMAGE_TO_PDF_START, async (event, request: ImageToPdfRequest) => {
+    const settings = getSettings()
+    const tools = resolveTools(settings)
+    if (!tools.ffmpegPath) {
+      throw new Error('FFmpeg binary could not be resolved.')
+    }
+
+    await fs.mkdir(request.outputDir, { recursive: true })
+    const controller = beginRun(request.runId)
+
+    void (async () => {
+      try {
+        const sendStatus = (payload: Omit<ConversionStatusEvent, 'kind' | 'runId'>): void => {
+          emitConversionEvent(event, { kind: 'status', runId: request.runId, ...payload })
+        }
+        const sendLog = (message: string): void => {
+          emitConversionEvent(event, { kind: 'log', runId: request.runId, message })
+        }
+
+        const result = await runImageToPdf({
+          ...request,
+          ffmpegPath: tools.ffmpegPath,
+          signal: controller.signal,
+          onStatus: sendStatus,
+          onLog: sendLog,
+        })
+
+        const donePayload: ConversionDoneEvent = {
+          kind: 'done',
+          runId: request.runId,
+          summary: result.summary,
+          jobs: result.historyJobs,
+          mode: 'local',
+          outputDir: request.outputDir,
+        }
+        emitConversionEvent(event, donePayload)
+        
+        appendHistory(
+          buildHistoryEntry({
+            mode: 'local',
+            outputDir: request.outputDir,
+            summary: result.summary,
+            jobs: result.historyJobs,
+          })
+        )
+
+        if (settings.open_folder_on_complete) {
+          void shell.openPath(request.outputDir)
+        }
+      } catch (error: any) {
+        emitConversionEvent(event, { kind: 'log', runId: request.runId, message: error.message })
+      } finally {
+        finishRun(request.runId)
+      }
+    })()
+
+    return { accepted: true as const }
+  })
+
+  ipcMain.handle(IPC.WORD_TO_PDF_START, async (event, request: WordToPdfRequest) => {
+    const settings = getSettings()
+    await fs.mkdir(request.outputDir, { recursive: true })
+    const controller = beginRun(request.runId)
+
+    void (async () => {
+      try {
+        const sendStatus = (payload: Omit<ConversionStatusEvent, 'kind' | 'runId'>): void => {
+          emitConversionEvent(event, { kind: 'status', runId: request.runId, ...payload })
+        }
+        const sendLog = (message: string): void => {
+          emitConversionEvent(event, { kind: 'log', runId: request.runId, message })
+        }
+
+        const result = await runWordToPdf({
+          ...request,
+          signal: controller.signal,
+          onStatus: sendStatus,
+          onLog: sendLog,
+        })
+
+        const donePayload: ConversionDoneEvent = {
+          kind: 'done',
+          runId: request.runId,
+          summary: result.summary,
+          jobs: result.historyJobs,
+          mode: 'local',
+          outputDir: request.outputDir,
+        }
+        emitConversionEvent(event, donePayload)
+
+        appendHistory(
+          buildHistoryEntry({
+            mode: 'local',
+            outputDir: request.outputDir,
+            summary: result.summary,
+            jobs: result.historyJobs,
+          })
+        )
+
+        if (settings.open_folder_on_complete) {
+          void shell.openPath(request.outputDir)
+        }
+      } catch (error: any) {
+        emitConversionEvent(event, { kind: 'log', runId: request.runId, message: error.message })
+      } finally {
+        finishRun(request.runId)
+      }
+    })()
+
+    return { accepted: true as const }
+  })
+
+  ipcMain.handle(IPC.IMAGE_CONVERT_START, async (event, request: ImageConverterRequest) => {
+    const settings = getSettings()
+    const tools = resolveTools(settings)
+    if (!tools.ffmpegPath) {
+      throw new Error('FFmpeg binary could not be resolved.')
+    }
+
+    await fs.mkdir(request.outputDir, { recursive: true })
+    const controller = beginRun(request.runId)
+
+    void (async () => {
+      try {
+        const sendStatus = (payload: Omit<ConversionStatusEvent, 'kind' | 'runId'>): void => {
+          emitConversionEvent(event, { kind: 'status', runId: request.runId, ...payload })
+        }
+        const sendLog = (message: string): void => {
+          emitConversionEvent(event, { kind: 'log', runId: request.runId, message })
+        }
+
+        const result = await runImageConverter({
+          ...request,
+          ffmpegPath: tools.ffmpegPath,
+          signal: controller.signal,
+          onStatus: sendStatus,
+          onLog: sendLog,
+        })
+
+        const donePayload: ConversionDoneEvent = {
+          kind: 'done',
+          runId: request.runId,
+          summary: result.summary,
+          jobs: result.historyJobs,
+          mode: 'local',
+          outputDir: request.outputDir,
+        }
+        emitConversionEvent(event, donePayload)
+
+        appendHistory(
+          buildHistoryEntry({
+            mode: 'local',
+            outputDir: request.outputDir,
+            summary: result.summary,
+            jobs: result.historyJobs,
+          })
+        )
+
+        if (settings.open_folder_on_complete) {
+          void shell.openPath(request.outputDir)
+        }
+      } catch (error: any) {
+        emitConversionEvent(event, { kind: 'log', runId: request.runId, message: error.message })
+      } finally {
+        finishRun(request.runId)
+      }
+    })()
+
+    return { accepted: true as const }
+  })
+
   ipcMain.handle(IPC.CONVERSION_CANCEL, async (_event, runId: string) => {
     cancelRun(runId)
+  })
+
+  ipcMain.handle(IPC.WINDOW_SET_SIZE, async (event, width: number, height: number, resizable: boolean) => {
+    const ownerWindow = BrowserWindow.fromWebContents(event.sender)
+    if (ownerWindow) {
+      ownerWindow.setResizable(resizable)
+      ownerWindow.setMinimumSize(width, height)
+      if (!resizable) {
+        ownerWindow.setMaximumSize(width, height)
+      } else {
+        ownerWindow.setMaximumSize(9999, 9999)
+      }
+      ownerWindow.setSize(width, height)
+      ownerWindow.center()
+    }
   })
 }

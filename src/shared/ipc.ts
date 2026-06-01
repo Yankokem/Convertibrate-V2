@@ -133,6 +133,33 @@ export interface PreviewResponse {
   thumbnailPath: string
 }
 
+export interface ImageToPdfRequest {
+  runId: string
+  outputDir: string
+  files: string[]
+  pageSize: 'A4' | 'Letter' | 'Fit'
+  orientation: 'Auto' | 'Portrait' | 'Landscape'
+  merge: boolean
+  conflictPolicy: ConflictPolicy
+}
+
+export interface WordToPdfRequest {
+  runId: string
+  outputDir: string
+  files: string[]
+  margins: 'Normal' | 'Narrow' | 'None'
+  conflictPolicy: ConflictPolicy
+}
+
+export interface ImageConverterRequest {
+  runId: string
+  outputDir: string
+  files: string[]
+  targetFormat: 'JPEG' | 'PNG' | 'WEBP' | 'BMP'
+  quality: number
+  conflictPolicy: ConflictPolicy
+}
+
 export interface ToolsStatus {
   ffmpegReady: boolean
   ffprobeReady: boolean
@@ -196,12 +223,16 @@ export const IPC = {
   YOUTUBE_EXTRACT: 'youtube:extract-jobs',
   LOCAL_START: 'conversion:local:start',
   YOUTUBE_START: 'conversion:youtube:start',
+  IMAGE_TO_PDF_START: 'conversion:image-to-pdf:start',
+  WORD_TO_PDF_START: 'conversion:word-to-pdf:start',
+  IMAGE_CONVERT_START: 'conversion:image-convert:start',
   CONVERSION_CANCEL: 'conversion:cancel',
   OPEN_PATH: 'app:open-path',
   WINDOW_MINIMIZE: 'window:minimize',
   WINDOW_MAXIMIZE_TOGGLE: 'window:maximize-toggle',
   WINDOW_IS_MAXIMIZED: 'window:is-maximized',
   WINDOW_CLOSE: 'window:close',
+  WINDOW_SET_SIZE: 'window:set-size',
   CONVERSION_EVENT: 'conversion:event',
 } as const
 
@@ -211,18 +242,22 @@ export interface ConvertibrateApi {
   getHistory: () => Promise<HistoryEntry[]>
   clearHistory: () => Promise<void>
   getToolsStatus: () => Promise<ToolsStatus>
-  pickLocalFiles: () => Promise<string[]>
+  pickLocalFiles: (filters?: Array<{ name: string; extensions: string[] }>) => Promise<string[]>
   pickLocalFolder: () => Promise<string[]>
   pickOutputFolder: (initialPath?: string) => Promise<string | null>
   loadPreview: (request: PreviewRequest) => Promise<PreviewResponse | null>
   extractYoutubeJobs: (request: YoutubeExtractRequest) => Promise<YoutubeExtractedJob[]>
   startLocalConversion: (request: LocalRunRequest) => Promise<{ accepted: true }>
   startYoutubeConversion: (request: YoutubeRunRequest) => Promise<{ accepted: true }>
+  startImageToPdfConversion: (request: ImageToPdfRequest) => Promise<{ accepted: true }>
+  startWordToPdfConversion: (request: WordToPdfRequest) => Promise<{ accepted: true }>
+  startImageConversion: (request: ImageConverterRequest) => Promise<{ accepted: true }>
   cancelConversion: (runId: string) => Promise<void>
   openPath: (pathValue: string) => Promise<boolean>
   minimizeWindow: () => Promise<void>
   toggleMaximizeWindow: () => Promise<void>
   isWindowMaximized: () => Promise<boolean>
   closeWindow: () => Promise<void>
+  setWindowSize: (width: number, height: number, resizable: boolean) => Promise<void>
   onConversionEvent: (callback: (event: ConversionEvent) => void) => () => void
 }

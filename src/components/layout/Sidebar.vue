@@ -8,14 +8,44 @@ const route = useRoute()
 const store = useAppStore()
 const { refreshTools } = useSettings()
 
-const links = [
-  { to: '/converter/local', label: 'File Converter' },
-  { to: '/converter/youtube', label: 'YouTube Converter' },
-  { to: '/history', label: 'History' },
-  { to: '/settings', label: 'Settings' },
+const workflowLinks = [
+  { to: '/converter/local', label: '🎬 Video & Audio' },
+  { to: '/converter/youtube', label: '🔴 YouTube Downloader' },
+  { to: '/converter/spotify', label: '🟢 Spotify Downloader' },
 ]
 
-const modeLabel = computed(() => (store.mode === 'local' ? 'Local Mode' : 'YouTube Mode'))
+const documentLinks = [
+  { to: '/converter/image-converter', label: '🖼️ Image Converter' },
+  { to: '/converter/image-to-pdf', label: '📄 Image to PDF' },
+  { to: '/converter/word-to-pdf', label: '📝 Word to PDF' },
+]
+
+const utilityLinks = [
+  { to: '/history', label: '🕒 History' },
+  { to: '/settings', label: '⚙️ Settings' },
+]
+
+const modeLabel = computed(() => {
+  if (route.path === '/converter/local') {
+    return 'Local Video/Audio'
+  }
+  if (route.path === '/converter/youtube') {
+    return 'YouTube Downloader'
+  }
+  if (route.path === '/converter/spotify') {
+    return 'Spotify Downloader'
+  }
+  if (route.path === '/converter/image-converter') {
+    return 'Image Converter'
+  }
+  if (route.path === '/converter/image-to-pdf') {
+    return 'Image to PDF'
+  }
+  if (route.path === '/converter/word-to-pdf') {
+    return 'Word to PDF'
+  }
+  return 'Convertibrate'
+})
 
 const toolRows = computed(() => {
   const tools = store.tools
@@ -58,20 +88,61 @@ onMounted(async () => {
 
 <template>
   <aside class="sidebar">
-    <h1 class="brand">Convertibrate</h1>
-    <p class="mode-pill">{{ modeLabel }}</p>
+    <div class="brand-wrap">
+      <h1 class="brand">Convertibrate</h1>
+      <p class="mode-pill">{{ modeLabel }}</p>
+    </div>
 
-    <nav class="nav">
-      <RouterLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="nav-link"
-        :class="{ active: route.path.startsWith(link.to) }"
-      >
-        {{ link.label }}
-      </RouterLink>
-    </nav>
+    <RouterLink to="/" class="back-link">
+      <span>← Startup Menu</span>
+    </RouterLink>
+
+    <div class="nav-groups">
+      <div class="nav-group">
+        <h3 class="nav-heading">Media Workflows</h3>
+        <nav class="nav">
+          <RouterLink
+            v-for="link in workflowLinks"
+            :key="link.to"
+            :to="link.to"
+            class="nav-link"
+            :class="{ active: route.path.startsWith(link.to) }"
+          >
+            {{ link.label }}
+          </RouterLink>
+        </nav>
+      </div>
+
+      <div class="nav-group">
+        <h3 class="nav-heading">Document & Image</h3>
+        <nav class="nav">
+          <RouterLink
+            v-for="link in documentLinks"
+            :key="link.to"
+            :to="link.to"
+            class="nav-link"
+            :class="{ active: route.path.startsWith(link.to) }"
+          >
+            {{ link.label }}
+          </RouterLink>
+        </nav>
+      </div>
+
+      <div class="nav-group">
+        <h3 class="nav-heading">Utilities</h3>
+        <nav class="nav">
+          <RouterLink
+            v-for="link in utilityLinks"
+            :key="link.to"
+            :to="link.to"
+            class="nav-link"
+            :class="{ active: route.path.startsWith(link.to) }"
+          >
+            {{ link.label }}
+          </RouterLink>
+        </nav>
+      </div>
+    </div>
 
     <section class="tools">
       <header class="tools-head">
@@ -94,11 +165,18 @@ onMounted(async () => {
 .sidebar {
   display: grid;
   gap: 1rem;
-  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
   min-height: 100%;
+  max-height: 100vh;
   padding: 1.25rem;
   border-right: 1px solid var(--line);
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  overflow-y: auto;
+}
+
+.brand-wrap {
+  display: grid;
+  gap: 0.35rem;
 }
 
 .brand {
@@ -120,17 +198,55 @@ onMounted(async () => {
   color: var(--accent-ink);
 }
 
+.back-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 0.4rem 0.6rem;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  background: rgba(44, 165, 141, 0.06);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.nav-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+.nav-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.nav-heading {
+  margin: 0 0 0.15rem 0.4rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
 .nav {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.3rem;
 }
 
 .nav-link {
   display: block;
   text-decoration: none;
   color: var(--muted);
-  padding: 0.55rem 0.7rem;
-  border-radius: 10px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -165,6 +281,7 @@ onMounted(async () => {
 .refresh {
   padding: 0.2rem 0.45rem;
   font-size: 0.74rem;
+  min-height: 1.5rem;
 }
 
 .tool-row {
@@ -203,3 +320,4 @@ onMounted(async () => {
   font-size: 0.74rem;
 }
 </style>
+
