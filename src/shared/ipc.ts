@@ -1,4 +1,4 @@
-export const APP_MODES = ['local', 'youtube'] as const
+export const APP_MODES = ['local', 'youtube', 'spotify'] as const
 export type AppMode = (typeof APP_MODES)[number]
 
 export const YOUTUBE_FORMATS = ['MP3', 'MP4'] as const
@@ -31,6 +31,10 @@ export interface AppSettings {
   profile: FallbackProfile
   theme_mode: ThemeMode
   last_mode: AppMode
+  spotify_client_id: string
+  spotify_client_secret: string
+  download_lrc_files: boolean
+  embed_lyrics: boolean
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -45,6 +49,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
   profile: 'Web',
   theme_mode: 'Auto',
   last_mode: 'local',
+  spotify_client_id: '',
+  spotify_client_secret: '',
+  download_lrc_files: true,
+  embed_lyrics: true,
 }
 
 export interface LocalRunJobInput {
@@ -89,6 +97,41 @@ export interface YoutubeRunRequest {
   outputDir: string
   conflictPolicy: ConflictPolicy
   jobs: YoutubeRunJobInput[]
+}
+
+export interface SpotifyExtractRequest {
+  url: string
+}
+
+export interface SpotifyExtractedJob {
+  jobId: string
+  title: string
+  artist: string
+  album: string
+  duration: number
+  coverUrl: string
+  sourceUrl: string
+  targetExtension: TargetExtension
+  label: string
+}
+
+export interface SpotifyRunJobInput {
+  jobId: string
+  title: string
+  artist: string
+  album: string
+  duration?: number
+  coverUrl: string
+  sourceUrl: string
+  targetExtension: TargetExtension
+  label: string
+}
+
+export interface SpotifyRunRequest {
+  runId: string
+  outputDir: string
+  conflictPolicy: ConflictPolicy
+  jobs: SpotifyRunJobInput[]
 }
 
 export interface RunSummary {
@@ -180,6 +223,11 @@ export interface QueueItemState {
   progress: number
   detail: string
   outputPath?: string
+  title?: string
+  artist?: string
+  album?: string
+  coverUrl?: string
+  duration?: number
 }
 
 export interface ConversionStatusEvent {
@@ -223,6 +271,8 @@ export const IPC = {
   YOUTUBE_EXTRACT: 'youtube:extract-jobs',
   LOCAL_START: 'conversion:local:start',
   YOUTUBE_START: 'conversion:youtube:start',
+  SPOTIFY_EXTRACT: 'spotify:extract-jobs',
+  SPOTIFY_START: 'conversion:spotify:start',
   IMAGE_TO_PDF_START: 'conversion:image-to-pdf:start',
   WORD_TO_PDF_START: 'conversion:word-to-pdf:start',
   IMAGE_CONVERT_START: 'conversion:image-convert:start',
@@ -247,8 +297,10 @@ export interface ConvertibrateApi {
   pickOutputFolder: (initialPath?: string) => Promise<string | null>
   loadPreview: (request: PreviewRequest) => Promise<PreviewResponse | null>
   extractYoutubeJobs: (request: YoutubeExtractRequest) => Promise<YoutubeExtractedJob[]>
+  extractSpotifyJobs: (request: SpotifyExtractRequest) => Promise<SpotifyExtractedJob[]>
   startLocalConversion: (request: LocalRunRequest) => Promise<{ accepted: true }>
   startYoutubeConversion: (request: YoutubeRunRequest) => Promise<{ accepted: true }>
+  startSpotifyConversion: (request: SpotifyRunRequest) => Promise<{ accepted: true }>
   startImageToPdfConversion: (request: ImageToPdfRequest) => Promise<{ accepted: true }>
   startWordToPdfConversion: (request: WordToPdfRequest) => Promise<{ accepted: true }>
   startImageConversion: (request: ImageConverterRequest) => Promise<{ accepted: true }>

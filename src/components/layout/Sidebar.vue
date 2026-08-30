@@ -11,7 +11,6 @@ const { refreshTools } = useSettings()
 const workflowLinks = [
   { to: '/converter/local', label: '🎬 Video & Audio' },
   { to: '/converter/youtube', label: '🔴 YouTube Downloader' },
-  { to: '/converter/spotify', label: '🟢 Spotify Downloader' },
 ]
 
 const documentLinks = [
@@ -31,9 +30,6 @@ const modeLabel = computed(() => {
   }
   if (route.path === '/converter/youtube') {
     return 'YouTube Downloader'
-  }
-  if (route.path === '/converter/spotify') {
-    return 'Spotify Downloader'
   }
   if (route.path === '/converter/image-converter') {
     return 'Image Converter'

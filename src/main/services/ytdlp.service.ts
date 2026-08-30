@@ -196,7 +196,7 @@ export async function extractYoutubeJobs(params: {
   ]
 }
 
-async function runYoutubeJob(params: {
+export async function runYoutubeJob(params: {
   ytDlpPath: string
   ffmpegPath: string
   sourceUrl: string

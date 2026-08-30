@@ -45,15 +45,44 @@ export function useDownload() {
       return
     }
 
-    const format = store.settings.youtube_format === 'MP3' ? '.mp3' : '.mp4'
-    const jobs = await window.api.extractYoutubeJobs({
-      url,
-      targetExtension: format,
-    })
+    try {
+      const format = store.settings.youtube_format === 'MP3' ? '.mp3' : '.mp4'
+      const jobs = await window.api.extractYoutubeJobs({
+        url,
+        targetExtension: format,
+      })
 
-    const count = store.addYoutubeJobs(jobs)
-    if (count > 0) {
-      store.showToast(`Added ${count} item(s).`, 'success')
+      const count = store.addYoutubeJobs(jobs)
+      if (count > 0) {
+        store.showToast(`Added ${count} item(s).`, 'success')
+      }
+    } catch (caught: any) {
+      console.error('[YouTube Extraction Error]', caught)
+      let message = caught.message || 'Failed to inspect YouTube URL.'
+      message = message.replace(/^Error invoking remote method '[^']+': Error:\s*/i, '').replace(/^Error:\s*/i, '')
+      store.showToast(message, 'error')
+    }
+  }
+
+  const addSpotifyUrl = async (url: string): Promise<void> => {
+    if (!url.trim()) {
+      store.showToast('Please enter a Spotify URL.', 'error')
+      return
+    }
+
+    try {
+      const jobs = await window.api.extractSpotifyJobs({ url })
+      const count = store.addSpotifyJobs(jobs)
+      if (count > 0) {
+        store.showToast(`Added ${count} track(s).`, 'success')
+      } else {
+        store.showToast('No new tracks added (already in queue).', 'info')
+      }
+    } catch (caught: any) {
+      console.error('[Spotify Extraction Error]', caught)
+      let message = caught.message || 'Failed to extract Spotify URL.'
+      message = message.replace(/^Error invoking remote method '[^']+': Error:\s*/i, '').replace(/^Error:\s*/i, '')
+      store.showToast(message, 'error')
     }
   }
 
@@ -72,8 +101,10 @@ export function useDownload() {
     try {
       if (store.mode === 'local') {
         await window.api.startLocalConversion(store.createLocalRunRequest(runId))
-      } else {
+      } else if (store.mode === 'youtube') {
         await window.api.startYoutubeConversion(store.createYoutubeRunRequest(runId))
+      } else {
+        await window.api.startSpotifyConversion(store.createSpotifyRunRequest(runId))
       }
       store.showToast(`Run started (${store.mode}).`, 'info')
     } catch (caught) {
@@ -105,6 +136,7 @@ export function useDownload() {
     addLocalFiles,
     addLocalFolder,
     addYoutubeUrl,
+    addSpotifyUrl,
     startRun,
     cancelRun,
     ensureEventSubscription,

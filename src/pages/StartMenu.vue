@@ -27,6 +27,15 @@ const workflows: WorkflowCard[] = [
     badge: 'Popular',
   },
   {
+    id: 'spotify',
+    title: 'Spotify Downloader',
+    subtitle: 'Audio Extractor',
+    description: 'Download tracks or playlists with album art.',
+    icon: '🎵',
+    category: 'Media',
+    route: '/converter/spotify',
+  },
+  {
     id: 'local',
     title: 'Media Transcoder',
     subtitle: 'Stream Copy & Code',
@@ -66,13 +75,13 @@ const workflows: WorkflowCard[] = [
   },
 ]
 
-const navigateTo = async (path: string) => {
+const navigateTo = async (flow: WorkflowCard) => {
   await window.api.setWindowSize(1150, 720, true)
-  void router.push(path)
+  void router.push(flow.route)
 }
 
 onMounted(async () => {
-  await window.api.setWindowSize(375, 900, false)
+  await window.api.setWindowSize(450, 900, false)
 })
 </script>
 
@@ -92,7 +101,7 @@ onMounted(async () => {
         :key="flow.id"
         class="workflow-card"
         :class="flow.id"
-        @click="navigateTo(flow.route)"
+        @click="navigateTo(flow)"
       >
         <div class="card-glow" />
         <div class="icon-wrap">{{ flow.icon }}</div>
@@ -100,7 +109,7 @@ onMounted(async () => {
         <div class="card-content">
           <div class="card-meta">
             <span class="category-tag" :class="flow.category.toLowerCase()">{{ flow.category }}</span>
-            <span v-if="flow.badge" class="card-badge">{{ flow.badge }}</span>
+            <span v-if="flow.badge" class="card-badge" :class="{ 'soon-badge': flow.id === 'spotify' }">{{ flow.badge }}</span>
           </div>
           <h2 class="card-title">{{ flow.title }}</h2>
           <p class="card-desc">{{ flow.description }}</p>
@@ -109,21 +118,21 @@ onMounted(async () => {
     </div>
 
     <footer class="launcher-footer">
-      <p>Local Binaries: ffmpeg, ffprobe, yt-dlp</p>
+      <p>Built by Russel Labiaga · v1.0</p>
     </footer>
   </div>
 </template>
 
 <style scoped>
 .startup-container {
-  max-width: 345px;
+  max-width: 410px;
   margin: 0 auto;
-  padding: 1rem 0.5rem;
+  padding: 1.2rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-  height: 100vh;
-  justify-content: start;
+  height: 100%;
+  justify-content: space-between;
+  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -133,7 +142,8 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
-  margin-top: 0.2rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
 }
 
 .logo-badge {
@@ -143,14 +153,14 @@ onMounted(async () => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 0.15rem 0.45rem;
+  padding: 0.15rem 0.5rem;
   border-radius: 999px;
   box-shadow: 0 2px 6px rgba(44, 165, 141, 0.15);
 }
 
 .launcher-title {
   margin: 0.2rem 0 0 0;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -158,27 +168,32 @@ onMounted(async () => {
 
 .launcher-subtitle {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  max-width: 290px;
+  max-width: 340px;
   line-height: 1.35;
 }
 
 .workflows-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.65rem;
   width: 100%;
+  flex: 1;
+  justify-content: center;
+  margin: 0.6rem 0;
 }
 
 .workflow-card {
   position: relative;
   width: 100%;
-  height: 98px;
+  flex: 1;
+  min-height: 80px;
+  max-height: 96px;
   background: color-mix(in srgb, var(--panel) 92%, transparent);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 0.6rem 0.8rem;
+  padding: 0.5rem 0.8rem;
   cursor: pointer;
   overflow: hidden;
   display: grid;
@@ -193,6 +208,11 @@ onMounted(async () => {
   transform: translateY(-2px);
   border-color: var(--accent);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), 0 0 10px rgba(44, 165, 141, 0.15);
+}
+
+.workflow-card.spotify:hover {
+  border-color: #1db954;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35), 0 0 10px rgba(29, 185, 84, 0.2);
 }
 
 .card-glow {
@@ -210,6 +230,10 @@ onMounted(async () => {
   opacity: 1;
 }
 
+.workflow-card.spotify:hover .card-glow {
+  background: radial-gradient(circle at top left, rgba(29, 185, 84, 0.08), transparent 60%);
+}
+
 .card-badge {
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -221,6 +245,12 @@ onMounted(async () => {
   border-radius: 3px;
   border: 1px solid var(--accent);
   margin-left: auto;
+}
+
+.card-badge.soon-badge {
+  background: rgba(29, 185, 84, 0.1);
+  color: #1db954;
+  border-color: #1db954;
 }
 
 .icon-wrap {
@@ -243,11 +273,16 @@ onMounted(async () => {
   border-color: var(--accent);
 }
 
+.workflow-card.spotify:hover .icon-wrap {
+  background: rgba(29, 185, 84, 0.1);
+  border-color: #1db954;
+}
+
 .card-content {
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 0.08rem;
+  gap: 0.05rem;
   overflow: hidden;
   width: 100%;
 }
@@ -282,8 +317,22 @@ onMounted(async () => {
   color: #d683ff;
 }
 
+.card-subtitle {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.workflow-card.spotify .card-subtitle {
+  color: #1db954;
+}
+
 .card-title {
-  margin: 0.1rem 0;
+  margin: 0.05rem 0;
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--ink);
@@ -309,9 +358,10 @@ onMounted(async () => {
 .launcher-footer {
   text-align: center;
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   border-top: 1px solid var(--line);
-  padding-top: 0.6rem;
-  margin-top: auto;
+  padding-top: 0.5rem;
+  margin-bottom: 0.1rem;
+  flex-shrink: 0;
 }
 </style>

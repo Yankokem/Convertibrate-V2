@@ -10,6 +10,7 @@ import {
   type TargetExtension,
   type ToolsStatus,
   type YoutubeExtractedJob,
+  type SpotifyExtractedJob,
 } from '../shared/ipc'
 
 function makeJobId(prefix: string): string {
@@ -60,30 +61,40 @@ export const useAppStore = defineStore('app', {
     history: [] as HistoryEntry[],
     localQueue: [] as QueueItemState[],
     youtubeQueue: [] as QueueItemState[],
+    spotifyQueue: [] as QueueItemState[],
     tools: null as ToolsStatus | null,
     activeRunId: null as string | null,
     activeRunMode: null as AppMode | null,
     localSelectedJobId: '' as string,
     youtubeSelectedJobId: '' as string,
+    spotifySelectedJobId: '' as string,
     toastMessage: '',
     toastKind: 'info' as 'success' | 'error' | 'info',
   }),
   getters: {
-    activeQueue: (state) => (state.mode === 'local' ? state.localQueue : state.youtubeQueue),
+    activeQueue: (state) => {
+      if (state.mode === 'local') return state.localQueue
+      if (state.mode === 'youtube') return state.youtubeQueue
+      return state.spotifyQueue
+    },
     queuedCount: (state) => {
-      const queue = state.mode === 'local' ? state.localQueue : state.youtubeQueue
+      const queue = state.mode === 'local' ? state.localQueue : (state.mode === 'youtube' ? state.youtubeQueue : state.spotifyQueue)
       return queue.filter((item) => item.status === 'Queued').length
     },
     summaryText: (state) => {
-      const queue = state.mode === 'local' ? state.localQueue : state.youtubeQueue
+      const queue = state.mode === 'local' ? state.localQueue : (state.mode === 'youtube' ? state.youtubeQueue : state.spotifyQueue)
       const summary = summarizeQueueItems(queue)
       return `Total: ${queue.length} | Done: ${summary.done} | Skipped: ${summary.skipped} | Failed: ${summary.failed} | Canceled: ${summary.canceled}`
     },
-    batchProgress: (state) => queueProgress(state.mode === 'local' ? state.localQueue : state.youtubeQueue),
-    selectedJobId: (state) => (state.mode === 'local' ? state.localSelectedJobId : state.youtubeSelectedJobId),
+    batchProgress: (state) => queueProgress(state.mode === 'local' ? state.localQueue : (state.mode === 'youtube' ? state.youtubeQueue : state.spotifyQueue)),
+    selectedJobId: (state) => {
+      if (state.mode === 'local') return state.localSelectedJobId
+      if (state.mode === 'youtube') return state.youtubeSelectedJobId
+      return state.spotifySelectedJobId
+    },
     selectedItem: (state) => {
-      const queue = state.mode === 'local' ? state.localQueue : state.youtubeQueue
-      const selectedJobId = state.mode === 'local' ? state.localSelectedJobId : state.youtubeSelectedJobId
+      const queue = state.mode === 'local' ? state.localQueue : (state.mode === 'youtube' ? state.youtubeQueue : state.spotifyQueue)
+      const selectedJobId = state.mode === 'local' ? state.localSelectedJobId : (state.mode === 'youtube' ? state.youtubeSelectedJobId : state.spotifySelectedJobId)
       return queue.find((item) => item.jobId === selectedJobId) ?? null
     },
   },
@@ -94,7 +105,6 @@ export const useAppStore = defineStore('app', {
     },
     setSettings(settings: AppSettings) {
       this.settings = settings
-      this.mode = settings.last_mode
     },
     setToolsStatus(status: ToolsStatus) {
       this.tools = status
@@ -117,17 +127,22 @@ export const useAppStore = defineStore('app', {
       if (targetMode === 'local') {
         this.localQueue = []
         this.localSelectedJobId = ''
-      } else {
+      } else if (targetMode === 'youtube') {
         this.youtubeQueue = []
         this.youtubeSelectedJobId = ''
+      } else {
+        this.spotifyQueue = []
+        this.spotifySelectedJobId = ''
       }
     },
     selectQueueItem(jobId: string, mode?: AppMode) {
       const targetMode = mode ?? this.mode
       if (targetMode === 'local') {
         this.localSelectedJobId = jobId
-      } else {
+      } else if (targetMode === 'youtube') {
         this.youtubeSelectedJobId = jobId
+      } else {
+        this.spotifySelectedJobId = jobId
       }
     },
     removeQueueJob(jobId: string, mode?: AppMode) {
@@ -138,16 +153,22 @@ export const useAppStore = defineStore('app', {
           this.localSelectedJobId = ''
         }
         return
+      } else if (targetMode === 'youtube') {
+        this.youtubeQueue = this.youtubeQueue.filter((item) => item.jobId !== jobId)
+        if (this.youtubeSelectedJobId === jobId) {
+          this.youtubeSelectedJobId = ''
+        }
+        return
       }
 
-      this.youtubeQueue = this.youtubeQueue.filter((item) => item.jobId !== jobId)
-      if (this.youtubeSelectedJobId === jobId) {
-        this.youtubeSelectedJobId = ''
+      this.spotifyQueue = this.spotifyQueue.filter((item) => item.jobId !== jobId)
+      if (this.spotifySelectedJobId === jobId) {
+        this.spotifySelectedJobId = ''
       }
     },
     moveQueueItemUp(jobId: string, mode?: AppMode) {
       const targetMode = mode ?? this.mode
-      const queue = targetMode === 'local' ? this.localQueue : this.youtubeQueue
+      const queue = targetMode === 'local' ? this.localQueue : (targetMode === 'youtube' ? this.youtubeQueue : this.spotifyQueue)
       const index = queue.findIndex((item) => item.jobId === jobId)
       if (index <= 0) {
         return
@@ -158,13 +179,15 @@ export const useAppStore = defineStore('app', {
       copy.splice(index - 1, 0, item)
       if (targetMode === 'local') {
         this.localQueue = copy
-      } else {
+      } else if (targetMode === 'youtube') {
         this.youtubeQueue = copy
+      } else {
+        this.spotifyQueue = copy
       }
     },
     moveQueueItemDown(jobId: string, mode?: AppMode) {
       const targetMode = mode ?? this.mode
-      const queue = targetMode === 'local' ? this.localQueue : this.youtubeQueue
+      const queue = targetMode === 'local' ? this.localQueue : (targetMode === 'youtube' ? this.youtubeQueue : this.spotifyQueue)
       const index = queue.findIndex((item) => item.jobId === jobId)
       if (index < 0 || index >= queue.length - 1) {
         return
@@ -175,8 +198,10 @@ export const useAppStore = defineStore('app', {
       copy.splice(index + 1, 0, item)
       if (targetMode === 'local') {
         this.localQueue = copy
-      } else {
+      } else if (targetMode === 'youtube') {
         this.youtubeQueue = copy
+      } else {
+        this.spotifyQueue = copy
       }
     },
     addLocalFiles(paths: string[]) {
@@ -220,6 +245,41 @@ export const useAppStore = defineStore('app', {
       }
       return additions.length
     },
+    addSpotifyJobs(jobs: SpotifyExtractedJob[]) {
+      const existing = new Set(
+        this.spotifyQueue
+          .filter((item) => item.sourceUrl)
+          .map((item) => `${item.sourceUrl}`),
+      )
+
+      const additions: QueueItemState[] = []
+      for (const job of jobs) {
+        if (existing.has(job.sourceUrl)) {
+          continue
+        }
+
+        additions.push({
+          jobId: job.jobId || makeJobId('sp'),
+          label: job.label,
+          sourceUrl: job.sourceUrl,
+          targetExtension: '.mp3' as TargetExtension,
+          status: 'Queued',
+          progress: 0,
+          detail: '',
+          title: job.title,
+          artist: job.artist,
+          album: job.album,
+          coverUrl: job.coverUrl,
+        })
+        existing.add(job.sourceUrl)
+      }
+
+      this.spotifyQueue.push(...additions)
+      if (additions.length > 0) {
+        this.spotifySelectedJobId = additions[0].jobId
+      }
+      return additions.length
+    },
     setYoutubeFormat(format: 'MP3' | 'MP4') {
       this.settings.youtube_format = format
       const ext: TargetExtension = format === 'MP3' ? '.mp3' : '.mp4'
@@ -239,7 +299,7 @@ export const useAppStore = defineStore('app', {
       this.activeRunId = runId
       this.activeRunMode = targetMode
 
-      const sourceQueue = targetMode === 'local' ? this.localQueue : this.youtubeQueue
+      const sourceQueue = targetMode === 'local' ? this.localQueue : (targetMode === 'youtube' ? this.youtubeQueue : this.spotifyQueue)
       const resetQueue = sourceQueue.map((item) => ({
         ...item,
         status: 'Queued' as const,
@@ -250,8 +310,10 @@ export const useAppStore = defineStore('app', {
 
       if (targetMode === 'local') {
         this.localQueue = resetQueue
-      } else {
+      } else if (targetMode === 'youtube') {
         this.youtubeQueue = resetQueue
+      } else {
+        this.spotifyQueue = resetQueue
       }
     },
     applyConversionEvent(event: ConversionEvent) {
@@ -261,7 +323,7 @@ export const useAppStore = defineStore('app', {
 
       if (event.kind === 'status') {
         const mode = this.activeRunMode ?? this.mode
-        const sourceQueue = mode === 'local' ? this.localQueue : this.youtubeQueue
+        const sourceQueue = mode === 'local' ? this.localQueue : (mode === 'youtube' ? this.youtubeQueue : this.spotifyQueue)
         const updatedQueue = sourceQueue.map((item) =>
           item.jobId === event.jobId
             ? {
@@ -276,8 +338,10 @@ export const useAppStore = defineStore('app', {
 
         if (mode === 'local') {
           this.localQueue = updatedQueue
-        } else {
+        } else if (mode === 'youtube') {
           this.youtubeQueue = updatedQueue
+        } else {
+          this.spotifyQueue = updatedQueue
         }
         return
       }
@@ -329,9 +393,28 @@ export const useAppStore = defineStore('app', {
           })),
       }
     },
+    createSpotifyRunRequest(runId: string) {
+      return {
+        runId,
+        outputDir: this.settings.youtube_output_dir || this.settings.output_dir,
+        conflictPolicy: this.settings.conflict_policy,
+        jobs: this.spotifyQueue
+          .filter((item) => item.sourceUrl)
+          .map((item) => ({
+            jobId: item.jobId,
+            sourceUrl: item.sourceUrl!,
+            title: item.title || item.label.replace(/\s\[[^\]]+\]$/, ''),
+            artist: item.artist || '',
+            album: item.album || '',
+            coverUrl: item.coverUrl || '',
+            targetExtension: '.mp3' as const,
+            label: item.label,
+          })),
+      }
+    },
     applyDoneEventToQueue(event: ConversionDoneEvent) {
       const statusByJob = new Map(event.jobs.map((job) => [job.jobId, job]))
-      const sourceQueue = event.mode === 'local' ? this.localQueue : this.youtubeQueue
+      const sourceQueue = event.mode === 'local' ? this.localQueue : (event.mode === 'youtube' ? this.youtubeQueue : this.spotifyQueue)
       const updatedQueue = sourceQueue.map((item) => {
         const done = statusByJob.get(item.jobId)
         if (!done) {
@@ -349,8 +432,10 @@ export const useAppStore = defineStore('app', {
 
       if (event.mode === 'local') {
         this.localQueue = updatedQueue
-      } else {
+      } else if (event.mode === 'youtube') {
         this.youtubeQueue = updatedQueue
+      } else {
+        this.spotifyQueue = updatedQueue
       }
     },
   },

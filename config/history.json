@@ -1,1 +1,3707 @@
-[]
+[
+  {
+    "id": "run_1788073153960",
+    "createdAt": "2026-08-30T06:59:13.960Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 1,
+      "converted_copy": 0,
+      "converted_fallback": 1,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 0,
+      "renamed": 0,
+      "overwritten": 0,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_NVd3cWRlYXZy",
+        "label": "REO Speedwagon - Can't Fight This Feeling [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Can't Fight This Feeling.mp3"
+      }
+    ]
+  },
+  {
+    "id": "run_1788072945666",
+    "createdAt": "2026-08-30T06:55:45.666Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 50,
+      "converted_copy": 0,
+      "converted_fallback": 50,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 0,
+      "renamed": 0,
+      "overwritten": 28,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_NDlPTUoxcHJz",
+        "label": "Bee Gees - More Than A Woman - From Saturday Night Fever Soundtrack [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\More Than A Woman - From Saturday Night Fever Soundtrack.mp3"
+      },
+      {
+        "jobId": "sp_MjBGOUpRazBH",
+        "label": "Gerard Joling - We Don't Have To Say The Words [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\We Don't Have To Say The Words.mp3"
+      },
+      {
+        "jobId": "sp_NWhrczdrU1FB",
+        "label": "Air Supply - Having You Near Me [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Having You Near Me.mp3"
+      },
+      {
+        "jobId": "sp_NlhPM3BiclpQ",
+        "label": "Restless Heart - When She Cries [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\When She Cries.mp3"
+      },
+      {
+        "jobId": "sp_N2RRQzUzTmlZ",
+        "label": "Air Supply - All Out of Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\All Out of Love.mp3"
+      },
+      {
+        "jobId": "sp_MDFNWGtGQThz",
+        "label": "Air Supply - Making Love Out of Nothing at All [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Making Love Out of Nothing at All.mp3"
+      },
+      {
+        "jobId": "sp_MkpvWnpwZGVQ",
+        "label": "Bee Gees - How Deep Is Your Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\How Deep Is Your Love.mp3"
+      },
+      {
+        "jobId": "sp_MzhtTXJOUEFK",
+        "label": "Air Supply - Here I Am (Just When I Thought I Was Over You) [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Here I Am (Just When I Thought I Was Over You).mp3"
+      },
+      {
+        "jobId": "sp_MHR5ODhKS1ZY",
+        "label": "Air Supply - Two Less Lonely People In the World [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Two Less Lonely People In the World.mp3"
+      },
+      {
+        "jobId": "sp_NXhVbmV4T1V4",
+        "label": "Air Supply - Lost In Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Lost In Love.mp3"
+      },
+      {
+        "jobId": "sp_Nk94blRvU2dz",
+        "label": "Air Supply - Every Woman in the World [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Every Woman in the World.mp3"
+      },
+      {
+        "jobId": "sp_MVJRY3o2cVJL",
+        "label": "Tommy Shaw - Count On You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Count On You.mp3"
+      },
+      {
+        "jobId": "sp_N2J4QUhLSExk",
+        "label": "Lobo - How Can I Tell Her [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\How Can I Tell Her.mp3"
+      },
+      {
+        "jobId": "sp_NlJrMmhWSWdJ",
+        "label": "Kenny Rogers - Through The Years [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Through The Years.mp3"
+      },
+      {
+        "jobId": "sp_NlQ1R1R5MWw2",
+        "label": "Bee Gees - Too Much Heaven [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Too Much Heaven.mp3"
+      },
+      {
+        "jobId": "sp_MzZDS3phMjh3",
+        "label": "Bee Gees - I Started A Joke [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Started A Joke.mp3"
+      },
+      {
+        "jobId": "sp_MWVUMkNqWHdG",
+        "label": "The Beatles - Hey Jude [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Hey Jude.mp3"
+      },
+      {
+        "jobId": "sp_MG1iUzNWd1Ji",
+        "label": "Bee Gees - To Love Somebody [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\To Love Somebody.mp3"
+      },
+      {
+        "jobId": "sp_NlRMQ1M4RTFl",
+        "label": "Luke Evans - Always Remember Us This Way [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Always Remember Us This Way.mp3"
+      },
+      {
+        "jobId": "sp_NkhQTGVLaU5t",
+        "label": "Lionel Richie - Stuck On You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Stuck On You.mp3"
+      },
+      {
+        "jobId": "sp_NnlvOUNQR1BQ",
+        "label": "Albert Hammond - When I'm Gone [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\When I'm Gone.mp3"
+      },
+      {
+        "jobId": "sp_NnpDMG1wR1l3",
+        "label": "Eric Clapton - Wonderful Tonight [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Wonderful Tonight.mp3"
+      },
+      {
+        "jobId": "sp_NXV2dkR3ZWox",
+        "label": "Journey - Open Arms [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Open Arms.mp3"
+      },
+      {
+        "jobId": "sp_M2lHSzNWa0JN",
+        "label": "Joe Lamont - Victims of Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Victims of Love.mp3"
+      },
+      {
+        "jobId": "sp_NnpXU0IxMXNx",
+        "label": "Peabo Bryson - If Ever You're in My Arms Again [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\If Ever You're in My Arms Again.mp3"
+      },
+      {
+        "jobId": "sp_NTdEUkRuM09L",
+        "label": "White Lion - Til Death Do Us Part [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Til Death Do Us Part.mp3"
+      },
+      {
+        "jobId": "sp_MkV6VExiR1RS",
+        "label": "Air Supply - Keeping the Love Alive [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Keeping the Love Alive.mp3"
+      },
+      {
+        "jobId": "sp_Mkxhd2V6UGVK",
+        "label": "Creedence Clearwater Revival - Have You Ever Seen The Rain [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Have You Ever Seen The Rain.mp3"
+      },
+      {
+        "jobId": "sp_MHRLalZFSmxY",
+        "label": "Bad English - When I See You Smile [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\When I See You Smile.mp3"
+      },
+      {
+        "jobId": "sp_MjQ3WlkyOGhB",
+        "label": "Michael Martin Murphey - Maybe This Time [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Maybe This Time.mp3"
+      },
+      {
+        "jobId": "sp_M1dVRXM1MUdw",
+        "label": "Ben&Ben - Kathang Isip [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Kathang Isip.mp3"
+      },
+      {
+        "jobId": "sp_MFJkVVg0V0Uw",
+        "label": "Scorpions - Still Loving You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Still Loving You.mp3"
+      },
+      {
+        "jobId": "sp_MXpuZzl1cXFY",
+        "label": "Bon Jovi - Bed Of Roses [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Bed Of Roses.mp3"
+      },
+      {
+        "jobId": "sp_MlJDaGUwcjJj",
+        "label": "Bon Jovi - Always [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Always.mp3"
+      },
+      {
+        "jobId": "sp_NjR5ckRCcGNk",
+        "label": "Green Day - 21 Guns [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\21 Guns.mp3"
+      },
+      {
+        "jobId": "sp_N3NuUVFrMXpj",
+        "label": "Guns N' Roses - Sweet Child O' Mine [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Sweet Child O' Mine.mp3"
+      },
+      {
+        "jobId": "sp_NWhqNW1LUGJh",
+        "label": "Michael Learns To Rock - Paint My Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Paint My Love.mp3"
+      },
+      {
+        "jobId": "sp_MUl2eW41TTZC",
+        "label": "Michael Learns To Rock - Paint My Love - 2014 Remaster [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Paint My Love - 2014 Remaster.mp3"
+      },
+      {
+        "jobId": "sp_N3JkdEJwUHBl",
+        "label": "Michael Learns To Rock - Take Me to Your Heart [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Take Me to Your Heart.mp3"
+      },
+      {
+        "jobId": "sp_MVdyd21OTGVs",
+        "label": "Roxette - Listen To Your Heart [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Listen To Your Heart.mp3"
+      },
+      {
+        "jobId": "sp_M1g3dUZNekpy",
+        "label": "Starship - Nothing's Gonna Stop Us Now [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Nothing's Gonna Stop Us Now.mp3"
+      },
+      {
+        "jobId": "sp_NWp6RG5Fb1R0",
+        "label": "Tiffany - All This Time [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\All This Time.mp3"
+      },
+      {
+        "jobId": "sp_N3d1SkdncFRO",
+        "label": "Bonnie Tyler - Total Eclipse of the Heart [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Total Eclipse of the Heart.mp3"
+      },
+      {
+        "jobId": "sp_NTI4Q0FINXBU",
+        "label": "Cheap Trick - The Flame [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\The Flame.mp3"
+      },
+      {
+        "jobId": "sp_Nmt2b0hsODBt",
+        "label": "Roxette - It Must Have Been Love - From the Film Pretty Woman [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\It Must Have Been Love - From the Film Pretty Woman.mp3"
+      },
+      {
+        "jobId": "sp_MWxhbjNDQXB2",
+        "label": "Eraserheads - Magasin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Magasin.mp3"
+      },
+      {
+        "jobId": "sp_NGl1QUdQczVo",
+        "label": "Eraserheads - Minsan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Minsan.mp3"
+      },
+      {
+        "jobId": "sp_MTM1Z2d6YmpP",
+        "label": "Eraserheads - Ang Huling El Bimbo [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Ang Huling El Bimbo.mp3"
+      },
+      {
+        "jobId": "sp_NDBXOE1tOXQz",
+        "label": "Bread - If [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\If.mp3"
+      },
+      {
+        "jobId": "sp_MFo5VWtjVDFw",
+        "label": "Spandau Ballet - Gold - 2003 Remaster [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Gold - 2003 Remaster.mp3"
+      }
+    ]
+  },
+  {
+    "id": "run_1788072386774",
+    "createdAt": "2026-08-30T06:46:26.774Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 3,
+      "converted_copy": 0,
+      "converted_fallback": 3,
+      "skipped": 18,
+      "failed": 0,
+      "canceled": 31,
+      "renamed": 0,
+      "overwritten": 10,
+      "skipped_existing": 18
+    },
+    "jobs": [
+      {
+        "jobId": "sp_NDlPTUoxcHJz",
+        "label": "Bee Gees - More Than A Woman - From Saturday Night Fever Soundtrack [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\More Than A Woman - From Saturday Night Fever Soundtrack.mp3"
+      },
+      {
+        "jobId": "sp_MjBGOUpRazBH",
+        "label": "Gerard Joling - We Don't Have To Say The Words [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\We Don't Have To Say The Words.mp3"
+      },
+      {
+        "jobId": "sp_NWhrczdrU1FB",
+        "label": "Air Supply - Having You Near Me [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Having You Near Me.mp3"
+      },
+      {
+        "jobId": "sp_NlhPM3BiclpQ",
+        "label": "Restless Heart - When She Cries [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled by user"
+      },
+      {
+        "jobId": "sp_N2RRQzUzTmlZ",
+        "label": "Air Supply - All Out of Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MDFNWGtGQThz",
+        "label": "Air Supply - Making Love Out of Nothing at All [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MkpvWnpwZGVQ",
+        "label": "Bee Gees - How Deep Is Your Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MzhtTXJOUEFK",
+        "label": "Air Supply - Here I Am (Just When I Thought I Was Over You) [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MHR5ODhKS1ZY",
+        "label": "Air Supply - Two Less Lonely People In the World [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NXhVbmV4T1V4",
+        "label": "Air Supply - Lost In Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Nk94blRvU2dz",
+        "label": "Air Supply - Every Woman in the World [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MVJRY3o2cVJL",
+        "label": "Tommy Shaw - Count On You [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_N2J4QUhLSExk",
+        "label": "Lobo - How Can I Tell Her [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NlJrMmhWSWdJ",
+        "label": "Kenny Rogers - Through The Years [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NlQ1R1R5MWw2",
+        "label": "Bee Gees - Too Much Heaven [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MzZDS3phMjh3",
+        "label": "Bee Gees - I Started A Joke [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MWVUMkNqWHdG",
+        "label": "The Beatles - Hey Jude [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MG1iUzNWd1Ji",
+        "label": "Bee Gees - To Love Somebody [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NlRMQ1M4RTFl",
+        "label": "Luke Evans - Always Remember Us This Way [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NkhQTGVLaU5t",
+        "label": "Lionel Richie - Stuck On You [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NnlvOUNQR1BQ",
+        "label": "Albert Hammond - When I'm Gone [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NnpDMG1wR1l3",
+        "label": "Eric Clapton - Wonderful Tonight [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NXV2dkR3ZWox",
+        "label": "Journey - Open Arms [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_M2lHSzNWa0JN",
+        "label": "Joe Lamont - Victims of Love [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NnpXU0IxMXNx",
+        "label": "Peabo Bryson - If Ever You're in My Arms Again [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_NTdEUkRuM09L",
+        "label": "White Lion - Til Death Do Us Part [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MkV6VExiR1RS",
+        "label": "Air Supply - Keeping the Love Alive [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_Mkxhd2V6UGVK",
+        "label": "Creedence Clearwater Revival - Have You Ever Seen The Rain [MP3]",
+        "status": "Skipped",
+        "detail": "Output skipped due to conflict policy."
+      },
+      {
+        "jobId": "sp_MHRLalZFSmxY",
+        "label": "Bad English - When I See You Smile [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MjQ3WlkyOGhB",
+        "label": "Michael Martin Murphey - Maybe This Time [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M1dVRXM1MUdw",
+        "label": "Ben&Ben - Kathang Isip [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MFJkVVg0V0Uw",
+        "label": "Scorpions - Still Loving You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MXpuZzl1cXFY",
+        "label": "Bon Jovi - Bed Of Roses [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MlJDaGUwcjJj",
+        "label": "Bon Jovi - Always [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NjR5ckRCcGNk",
+        "label": "Green Day - 21 Guns [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N3NuUVFrMXpj",
+        "label": "Guns N' Roses - Sweet Child O' Mine [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NWhqNW1LUGJh",
+        "label": "Michael Learns To Rock - Paint My Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MUl2eW41TTZC",
+        "label": "Michael Learns To Rock - Paint My Love - 2014 Remaster [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N3JkdEJwUHBl",
+        "label": "Michael Learns To Rock - Take Me to Your Heart [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MVdyd21OTGVs",
+        "label": "Roxette - Listen To Your Heart [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M1g3dUZNekpy",
+        "label": "Starship - Nothing's Gonna Stop Us Now [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NWp6RG5Fb1R0",
+        "label": "Tiffany - All This Time [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N3d1SkdncFRO",
+        "label": "Bonnie Tyler - Total Eclipse of the Heart [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NTI4Q0FINXBU",
+        "label": "Cheap Trick - The Flame [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Nmt2b0hsODBt",
+        "label": "Roxette - It Must Have Been Love - From the Film Pretty Woman [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MWxhbjNDQXB2",
+        "label": "Eraserheads - Magasin [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NGl1QUdQczVo",
+        "label": "Eraserheads - Minsan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MTM1Z2d6YmpP",
+        "label": "Eraserheads - Ang Huling El Bimbo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDBXOE1tOXQz",
+        "label": "Bread - If [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MFo5VWtjVDFw",
+        "label": "Spandau Ballet - Gold - 2003 Remaster [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NzYyQjRiT2NY",
+        "label": "ABBA - Chiquitita [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NUJLS3k5ZklK",
+        "label": "Michael Jackson - Chicago [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      }
+    ]
+  },
+  {
+    "id": "run_1788070856142",
+    "createdAt": "2026-08-30T06:20:56.142Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 97,
+      "converted_copy": 0,
+      "converted_fallback": 97,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 0,
+      "renamed": 0,
+      "overwritten": 1,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_N3BzVE5hS21K",
+        "label": "Fra Lippo Lippi - Stitches and Burns [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Stitches and Burns.mp3"
+      },
+      {
+        "jobId": "sp_MUZIQ1UxckRB",
+        "label": "krissy & ericka - 1251 [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\1251.mp3"
+      },
+      {
+        "jobId": "sp_MVBEd0w0ZmhQ",
+        "label": "MYMP - I'll Never Get Over You Getting Over Me - Live [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I'll Never Get Over You Getting Over Me - Live.mp3"
+      },
+      {
+        "jobId": "sp_N0V3ejZiSjk3",
+        "label": "Bryan Adams - Heaven [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Heaven.mp3"
+      },
+      {
+        "jobId": "sp_MEdqRWhWRkda",
+        "label": "ABBA - Dancing Queen [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Dancing Queen.mp3"
+      },
+      {
+        "jobId": "sp_MEhSRzlEOVpo",
+        "label": "Gino Padilla - Closer You And I [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Closer You And I.mp3"
+      },
+      {
+        "jobId": "sp_M3RwSGYwcTJC",
+        "label": "Clair Marlo - 'Til They Take My Heart Away [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\'Til They Take My Heart Away.mp3"
+      },
+      {
+        "jobId": "sp_M3gya3NhWEk2",
+        "label": "Shania Twain - You're Still The One [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\You're Still The One.mp3"
+      },
+      {
+        "jobId": "sp_MGNSdW9jUW55",
+        "label": "Carpenters - Love Me For What I Am [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Love Me For What I Am.mp3"
+      },
+      {
+        "jobId": "sp_MHpZUDM1RmZN",
+        "label": "Hugh Grant, Haley Bennett - Way Back Into Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Way Back Into Love.mp3"
+      },
+      {
+        "jobId": "sp_NDJDWDNWaFBz",
+        "label": "Carpenters - I Won't Last A Day Without You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Won't Last A Day Without You.mp3"
+      },
+      {
+        "jobId": "sp_NDBTeXQ4UzUz",
+        "label": "Natalie Cole - Starting Over Again [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Starting Over Again.mp3"
+      },
+      {
+        "jobId": "sp_M0p0UlNVT2o3",
+        "label": "Bic Runga - Sway [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Sway.mp3"
+      },
+      {
+        "jobId": "sp_MnFIWUtOa1dw",
+        "label": "Kyla - Love Will Lead You Back [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Love Will Lead You Back.mp3"
+      },
+      {
+        "jobId": "sp_NlJHOVd5ZUdU",
+        "label": "Scorpions - Always Somewhere (2015 - Remaster) [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Always Somewhere (2015 - Remaster).mp3"
+      },
+      {
+        "jobId": "sp_MVNmZ3lFaVpP",
+        "label": "REY VALERA - Tayong Dalawa [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Tayong Dalawa.mp3"
+      },
+      {
+        "jobId": "sp_NnVEWUNZT2JZ",
+        "label": "Orange & Lemons - Yakap sa Dilim [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Yakap sa Dilim.mp3"
+      },
+      {
+        "jobId": "sp_NXpNUjQ0Wkg0",
+        "label": "Callalily - Magbalik [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Magbalik.mp3"
+      },
+      {
+        "jobId": "sp_MTROWXJrYmN4",
+        "label": "Moonstar88 - Torete [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Torete.mp3"
+      },
+      {
+        "jobId": "sp_ME1xa1lkR0J6",
+        "label": "Sitti - Para Sa Akin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Para Sa Akin.mp3"
+      },
+      {
+        "jobId": "sp_NEs4Yk5ZNFJ0",
+        "label": "Sponge Cola - Nakapagtataka [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Nakapagtataka.mp3"
+      },
+      {
+        "jobId": "sp_M3F5elo0V1lk",
+        "label": "Eraserheads - Hard To Believe [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Hard To Believe.mp3"
+      },
+      {
+        "jobId": "sp_MWlwaEtzUlRx",
+        "label": "APO Hiking Society - When I Met You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\When I Met You.mp3"
+      },
+      {
+        "jobId": "sp_NURjWm5rRjhj",
+        "label": "MYMP - You Got It All [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\You Got It All.mp3"
+      },
+      {
+        "jobId": "sp_Mms0VGtQU3BR",
+        "label": "MYMP - Kailan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Kailan.mp3"
+      },
+      {
+        "jobId": "sp_NGpxNUozOWhK",
+        "label": "Rico Blanco - Antukin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Antukin.mp3"
+      },
+      {
+        "jobId": "sp_MjVzSWpnNmxs",
+        "label": "Ella May Saison - Till My Heartaches End [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Till My Heartaches End.mp3"
+      },
+      {
+        "jobId": "sp_MWx4OGRkR1Q1",
+        "label": "Whitney Houston - Saving All My Love for You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Saving All My Love for You.mp3"
+      },
+      {
+        "jobId": "sp_NkNVVFlKUUtj",
+        "label": "Tamia - Officially Missing You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Officially Missing You.mp3"
+      },
+      {
+        "jobId": "sp_NkpkWkZnN0dC",
+        "label": "MYMP - Set You Free [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Set You Free.mp3"
+      },
+      {
+        "jobId": "sp_NHV2QVJuWklh",
+        "label": "Glenn Frey - The One You Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\The One You Love.mp3"
+      },
+      {
+        "jobId": "sp_NTJWSWR5S3Fw",
+        "label": "Bread - Everything I Own [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Everything I Own.mp3"
+      },
+      {
+        "jobId": "sp_M2hpczFVa2NJ",
+        "label": "Bread - Aubrey [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Aubrey.mp3"
+      },
+      {
+        "jobId": "sp_NnIxUkJadHhR",
+        "label": "Carpenters - Solitaire [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Solitaire.mp3"
+      },
+      {
+        "jobId": "sp_MDRBdzJqZEhO",
+        "label": "Austin Mahone - All I Ever Need [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\All I Ever Need.mp3"
+      },
+      {
+        "jobId": "sp_NjZMd0RDQTh3",
+        "label": "Eraserheads - Kailan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Kailan.mp3"
+      },
+      {
+        "jobId": "sp_NldFaHJHVm9v",
+        "label": "Rivermaya - Umaaraw, Umuulan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Umaaraw, Umuulan.mp3"
+      },
+      {
+        "jobId": "sp_MWpJbVNUNmho",
+        "label": "Cueshé - Stay [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Stay.mp3"
+      },
+      {
+        "jobId": "sp_NHY4UDBHTFZX",
+        "label": "MYMP - Tell Me Where It Hurts [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Tell Me Where It Hurts.mp3"
+      },
+      {
+        "jobId": "sp_MGdFeUtuSHZn",
+        "label": "The Cranberries - Linger [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Linger.mp3"
+      },
+      {
+        "jobId": "sp_MEl1S05UVmdu",
+        "label": "Rico Blanco - You'll Be Safe Here [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\You'll Be Safe Here.mp3"
+      },
+      {
+        "jobId": "sp_MXRWT2hURk90",
+        "label": "Soapdish - Tensionado [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Tensionado.mp3"
+      },
+      {
+        "jobId": "sp_MnM5RFFCNWZ0",
+        "label": "Rico Blanco - Balisong - Transformed [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Balisong - Transformed.mp3"
+      },
+      {
+        "jobId": "sp_MDJWQllySGZW",
+        "label": "Bruno Mars, Anderson .Paak, Silk Sonic - Leave The Door Open [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Leave The Door Open.mp3"
+      },
+      {
+        "jobId": "sp_NEdta3FuM1Y3",
+        "label": "Boyz II Men - On Bended Knee [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\On Bended Knee.mp3"
+      },
+      {
+        "jobId": "sp_MUpTVEpxa1Q1",
+        "label": "The Police - Every Breath You Take [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Every Breath You Take.mp3"
+      },
+      {
+        "jobId": "sp_NTVrM3haeEVy",
+        "label": "MYMP - Especially For You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Especially For You.mp3"
+      },
+      {
+        "jobId": "sp_NG1PampYS0RP",
+        "label": "Kitchie Nadal - Huwag Na Huwag Mong Sasabihin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Huwag Na Huwag Mong Sasabihin.mp3"
+      },
+      {
+        "jobId": "sp_MjVtWGNDNk1l",
+        "label": "Imago - Sundo [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Sundo.mp3"
+      },
+      {
+        "jobId": "sp_MEdHZlBoR3VX",
+        "label": "Eraserheads - Alapaap [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Alapaap.mp3"
+      },
+      {
+        "jobId": "sp_NzM0TmNSSkdH",
+        "label": "APO Hiking Society - Ewan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Ewan.mp3"
+      },
+      {
+        "jobId": "sp_N2hMTHBKNnN0",
+        "label": "APO Hiking Society - Panalangin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Panalangin.mp3"
+      },
+      {
+        "jobId": "sp_MWNrbkI1T21M",
+        "label": "South Border - Rainbow [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Rainbow.mp3"
+      },
+      {
+        "jobId": "sp_Njh2Z3RSSHI3",
+        "label": "USHER, Alicia Keys - My Boo [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\My Boo.mp3"
+      },
+      {
+        "jobId": "sp_MlBUemZYaDVV",
+        "label": "Stephen Speaks - Passenger Seat [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Passenger Seat.mp3"
+      },
+      {
+        "jobId": "sp_M1p1aUlGbTlu",
+        "label": "Far East Movement, Ryan Tedder, Ruff Loaderz - Rocketeer [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Rocketeer.mp3"
+      },
+      {
+        "jobId": "sp_MFFyYThQczR0",
+        "label": "Orange & Lemons - Heaven Knows - This Angel Has Flown [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Heaven Knows - This Angel Has Flown.mp3"
+      },
+      {
+        "jobId": "sp_NkJtNnFVQ1Nh",
+        "label": "Matchbox Twenty - Unwell [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Unwell.mp3"
+      },
+      {
+        "jobId": "sp_MHZnNFduVVd2",
+        "label": "James Blunt - You're Beautiful [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\You're Beautiful.mp3"
+      },
+      {
+        "jobId": "sp_NDJUMlFRdjN4",
+        "label": "Creed - One Last Breath [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\One Last Breath.mp3"
+      },
+      {
+        "jobId": "sp_MnFMTWY2VHVF",
+        "label": "Jason Mraz, Colbie Caillat - Lucky [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Lucky.mp3"
+      },
+      {
+        "jobId": "sp_NDdCQkk1MUZL",
+        "label": "Backstreet Boys - I Want It That Way [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Want It That Way.mp3"
+      },
+      {
+        "jobId": "sp_NEJvZGtkUWsy",
+        "label": "FM Static - Tonight [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Tonight.mp3"
+      },
+      {
+        "jobId": "sp_MVNLUG1mU1lh",
+        "label": "Keane - Somewhere Only We Know [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Somewhere Only We Know.mp3"
+      },
+      {
+        "jobId": "sp_NVFwYUd6V3Aw",
+        "label": "The Calling - Wherever You Will Go [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Wherever You Will Go.mp3"
+      },
+      {
+        "jobId": "sp_NDBMUWlVVVVL",
+        "label": "Hinder - Lips Of An Angel [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Lips Of An Angel.mp3"
+      },
+      {
+        "jobId": "sp_MHlhYzBGUGhM",
+        "label": "Keane - Everybody's Changing [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Everybody's Changing.mp3"
+      },
+      {
+        "jobId": "sp_MzdMTlRobEZK",
+        "label": "FM Static - Moment Of Truth [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Moment Of Truth.mp3"
+      },
+      {
+        "jobId": "sp_M1VwUzdrQm5r",
+        "label": "Backstreet Boys - As Long as You Love Me [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\As Long as You Love Me.mp3"
+      },
+      {
+        "jobId": "sp_N3ZXSHBwdmxs",
+        "label": "Rico Blanco - Your Universe [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Your Universe.mp3"
+      },
+      {
+        "jobId": "sp_Mm5HRnp2SUNh",
+        "label": "Corinne Bailey Rae - Put Your Records On [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Put Your Records On.mp3"
+      },
+      {
+        "jobId": "sp_NXFsSmcwV2Jq",
+        "label": "Aerosmith - I Don't Want To Miss A Thing - From Armageddon Soundtrack [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Don't Want To Miss A Thing - From Armageddon Soundtrack.mp3"
+      },
+      {
+        "jobId": "sp_NWl2RjRlUUJx",
+        "label": "Jason Mraz - I Won't Give Up [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Won't Give Up.mp3"
+      },
+      {
+        "jobId": "sp_Mjg1aE16TGhK",
+        "label": "The Script - Breakeven [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Breakeven.mp3"
+      },
+      {
+        "jobId": "sp_NWQ0RTFoZ2tM",
+        "label": "Anne Murray - You Needed Me [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\You Needed Me.mp3"
+      },
+      {
+        "jobId": "sp_NldFQnd2c21w",
+        "label": "Maroon 5 - Won't Go Home Without You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Won't Go Home Without You.mp3"
+      },
+      {
+        "jobId": "sp_M1hWQmRMaWhi",
+        "label": "Alicia Keys - If I Ain't Got You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\If I Ain't Got You.mp3"
+      },
+      {
+        "jobId": "sp_NlF5YzZmUzRE",
+        "label": "The Goo Goo Dolls - Iris [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Iris.mp3"
+      },
+      {
+        "jobId": "sp_M25xcURvOENj",
+        "label": "The Script - The Man Who Can't Be Moved [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\The Man Who Can't Be Moved.mp3"
+      },
+      {
+        "jobId": "sp_N0dBYVRwU29U",
+        "label": "Lady A - Need You Now [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Need You Now.mp3"
+      },
+      {
+        "jobId": "sp_NUI1ZVRrN0RG",
+        "label": "Hoobastank - The Reason [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\The Reason.mp3"
+      },
+      {
+        "jobId": "sp_NVRwUFNUSXRD",
+        "label": "Green Day - Last Night on Earth [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Last Night on Earth.mp3"
+      },
+      {
+        "jobId": "sp_MXhxdjJPM1VN",
+        "label": "Rivermaya - Kung Ayaw Mo, Huwag Mo [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Kung Ayaw Mo, Huwag Mo.mp3"
+      },
+      {
+        "jobId": "sp_N0Fna0lqZFNR",
+        "label": "Eraserheads - Fruitcake [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Fruitcake.mp3"
+      },
+      {
+        "jobId": "sp_NTZ2bW03OHhz",
+        "label": "babychair - Oh It's You [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Oh It's You.mp3"
+      },
+      {
+        "jobId": "sp_NnE4SHpneTBB",
+        "label": "Eraserheads - Huwag Kang Matakot [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Huwag Kang Matakot.mp3"
+      },
+      {
+        "jobId": "sp_MU5vcGdWQ01W",
+        "label": "Eraserheads - With A Smile [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\With A Smile.mp3"
+      },
+      {
+        "jobId": "sp_NjhIb2NPN2Z4",
+        "label": "NIKI - Every Summertime [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Every Summertime.mp3"
+      },
+      {
+        "jobId": "sp_MFc0TmhKaGNx",
+        "label": "Keyshia Cole - Love [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Love.mp3"
+      },
+      {
+        "jobId": "sp_NDNBOFZ0dXFa",
+        "label": "Vira Talisa - Walking Back Home [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Walking Back Home.mp3"
+      },
+      {
+        "jobId": "sp_NFJ2V1B5UTVS",
+        "label": "Tears For Fears - Everybody Wants To Rule The World [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Everybody Wants To Rule The World.mp3"
+      },
+      {
+        "jobId": "sp_NzQ4eXY2YmIz",
+        "label": "Tears For Fears - Head Over Heels [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Head Over Heels.mp3"
+      },
+      {
+        "jobId": "sp_NFNxV0t6dzBD",
+        "label": "The Walters - I Love You So [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\I Love You So.mp3"
+      },
+      {
+        "jobId": "sp_NWY5ODA4aHBp",
+        "label": "juan karlos - Buwan [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Buwan.mp3"
+      },
+      {
+        "jobId": "sp_NGt1NTNlcFVk",
+        "label": "Eraserheads - Kaliwete [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Kaliwete.mp3"
+      },
+      {
+        "jobId": "sp_MEk1WjBwMGNM",
+        "label": "Eraserheads - Spoliarium [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Spoliarium.mp3"
+      },
+      {
+        "jobId": "sp_ME1PY05VUmhD",
+        "label": "Eraserheads - Toyang [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Toyang.mp3"
+      }
+    ]
+  },
+  {
+    "id": "run_1788069949859",
+    "createdAt": "2026-08-30T06:05:49.859Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 0,
+      "converted_copy": 0,
+      "converted_fallback": 0,
+      "skipped": 0,
+      "failed": 1,
+      "canceled": 144,
+      "renamed": 0,
+      "overwritten": 0,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_batch_1788069933369_0",
+        "label": "Search - https://open.spotify.com/track/7psTNaKmJxmF33orqN4a9P [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_1",
+        "label": "Search - https://open.spotify.com/track/1FHCU1rDAeaPsBW9byjJ0Q [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled by user"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_2",
+        "label": "Search - https://open.spotify.com/track/1PDwL4fhP1gv1vVuUDDCr9 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_3",
+        "label": "Search - https://open.spotify.com/track/7Ewz6bJ97vUqk5HdkvguFQ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_4",
+        "label": "Search - https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_5",
+        "label": "Search - https://open.spotify.com/track/0HRG9D9ZhzYrMZhXyiTaID [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_6",
+        "label": "Search - https://open.spotify.com/track/3tpHf0q2BjkEB4ghENFoIo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_7",
+        "label": "Search - https://open.spotify.com/track/3x2ksaXI6EZUWidE2BiLXy [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_8",
+        "label": "Search - https://open.spotify.com/track/0cRuocQnySYHxzgva3k2ai [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_9",
+        "label": "Search - https://open.spotify.com/track/0zYP35FfMItfaP6c9gcQZB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_10",
+        "label": "Search - https://open.spotify.com/track/42CX3VhPsCG75BFp07r9Vj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_11",
+        "label": "Search - https://open.spotify.com/track/40Syt8S53TbeflxJopZdKv [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_12",
+        "label": "Search - https://open.spotify.com/track/3JtRSUOj7wSAXFG76T89v8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_13",
+        "label": "Search - https://open.spotify.com/track/2qHYKNkWpiomsKC4x1BYG8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_14",
+        "label": "Search - https://open.spotify.com/track/6RG9WyeGTkM1xwI2gzUhbH [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_15",
+        "label": "Search - https://open.spotify.com/track/1SfgyEiZOkKo5K8KnoAolj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_16",
+        "label": "Search - https://open.spotify.com/track/6uDYCYObYXJXoMnCzz8083 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_17",
+        "label": "Search - https://open.spotify.com/track/5zMR44ZH4KVZj4FlhTj3SE [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_18",
+        "label": "Search - https://open.spotify.com/track/14NYrkbcxzarp4y7LlTtQF [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_19",
+        "label": "Search - https://open.spotify.com/track/0MqkYdGBzHx7lnaFvo7doR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_20",
+        "label": "Search - https://open.spotify.com/track/4K8bNY4RtMeNxZ1rJU8u2T [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_21",
+        "label": "Search - https://open.spotify.com/track/3qyzZ4WYdQ7RN8nFlPzmSP [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_22",
+        "label": "Search - https://open.spotify.com/track/1iphKsRTqRl7KZeOZwILGF [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_23",
+        "label": "Search - https://open.spotify.com/track/5DcZnkF8c5uUD6pMTgUyBn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_24",
+        "label": "Search - https://open.spotify.com/track/2k4TkPSpQzb4AIEmvtcaXS [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_25",
+        "label": "Search - https://open.spotify.com/track/4jq5J39hJ28RmDhNp1QkYk [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_26",
+        "label": "Search - https://open.spotify.com/track/25sIjg6llErMXRnoALTRSq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_27",
+        "label": "Search - https://open.spotify.com/track/1lx8ddGT5wCD6W2xmLeRKG [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_28",
+        "label": "Search - https://open.spotify.com/track/6CUTYJQKcDwcQ63EulINUo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_29",
+        "label": "Search - https://open.spotify.com/track/6JdZFg7GBnsrPAqwGpEK4W [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_30",
+        "label": "Search - https://open.spotify.com/track/4uvARnZIajUDXWXPifhK3B [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_31",
+        "label": "Search - https://open.spotify.com/track/52VIdyKqp1pJRSyUQaxKUA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_32",
+        "label": "Search - https://open.spotify.com/track/3his1UkcI0rwrniPDR9kTj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_33",
+        "label": "Search - https://open.spotify.com/track/6r1RBZtxQGZQVP9RSYS07J [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_34",
+        "label": "Search - https://open.spotify.com/track/04Aw2jdHNkLAR9LWUIGf2b [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_35",
+        "label": "Search - https://open.spotify.com/track/66LwDCA8wJpTNXXonCMplI [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_36",
+        "label": "Search - https://open.spotify.com/track/6WEhrGVoouF4bTVxnZAC1X [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_37",
+        "label": "Search - https://open.spotify.com/track/1jImST6hhs1EV45p78RBpM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_38",
+        "label": "Search - https://open.spotify.com/track/4v8P0GLVWoFojZJgecPGcm [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_39",
+        "label": "Search - https://open.spotify.com/track/0gEyKnHvgkrkBM6fbeHdwK [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_40",
+        "label": "Search - https://open.spotify.com/track/0IuKNTVgn9vapnGU44natX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_41",
+        "label": "Search - https://open.spotify.com/track/1tVOhTFOtqVMmsDAJoMeja [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_42",
+        "label": "Search - https://open.spotify.com/track/2s9DQB5ftRcdIRpj3n3pDR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_43",
+        "label": "Search - https://open.spotify.com/track/02VBYrHfVwfEWXk5DXyf0T [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_44",
+        "label": "Search - https://open.spotify.com/track/4Gmkqn3V7IMTkOmmiX7cbb [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_45",
+        "label": "Search - https://open.spotify.com/track/1JSTJqkT5qHq8MDJnJbRE1 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_46",
+        "label": "Search - https://open.spotify.com/track/55k3xZxEr3wIXxeL8dPtcR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_47",
+        "label": "Search - https://open.spotify.com/track/4mOjjXKDOR1sel6APULUaN [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_48",
+        "label": "Search - https://open.spotify.com/track/25mXcC6MeDYaJPjVj5GCWu [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_49",
+        "label": "Search - https://open.spotify.com/track/0GGfPhGuWC2JGc7hlvjLXa [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_50",
+        "label": "Search - https://open.spotify.com/track/734NcRJGGPAz2bDibBY4rD [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_51",
+        "label": "Search - https://open.spotify.com/track/7hLLpJ6stoDmLP4GkjavDh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_52",
+        "label": "Search - https://open.spotify.com/track/1cknB5OmLMuJFmdDzQpCIv [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_53",
+        "label": "Search - https://open.spotify.com/track/68vgtRHr7iZHpzGpon6Jlo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_54",
+        "label": "Search - https://open.spotify.com/track/2PTzfXh5Ut3hjRrWGyafz6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_55",
+        "label": "Search - https://open.spotify.com/track/3ZuiIFm9nRnkRz8AZAekjJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_56",
+        "label": "Search - https://open.spotify.com/track/0Qra8Ps4tJAZPqRXyehCjc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_57",
+        "label": "Search - https://open.spotify.com/track/6Bm6qUCSatPAqkQllFL7oA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_58",
+        "label": "Search - https://open.spotify.com/track/0vg4WnUWvze6pBOJDTq99k [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_59",
+        "label": "Search - https://open.spotify.com/track/42T2QQv3xgBlpQxaSP7lnK [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_60",
+        "label": "Search - https://open.spotify.com/track/2qLMf6TuEC3ruGJg4SMMN6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_61",
+        "label": "Search - https://open.spotify.com/track/47BBI51FKFwOMlIiX6m8ya [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_62",
+        "label": "Search - https://open.spotify.com/track/4BodkdQk2Ouo6BFbLqoWtG [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_63",
+        "label": "Search - https://open.spotify.com/track/1SKPmfSYaPsETbRHaiA18G [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_64",
+        "label": "Search - https://open.spotify.com/track/5QpaGzWp0hwB5faV8dkbAz [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_65",
+        "label": "Search - https://open.spotify.com/track/40LQiUUUKXVGyNs09lHVjW [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_66",
+        "label": "Search - https://open.spotify.com/track/0yac0FPhLRH9i9lOng3f81 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_67",
+        "label": "Search - https://open.spotify.com/track/37LNThlFJaNmi9SeLrv8H6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_68",
+        "label": "Search - https://open.spotify.com/track/3UpS7kBnkVQYG13pDDFTC4 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_69",
+        "label": "Search - https://open.spotify.com/track/7vWHppvllFJXdXf0xplZum [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_70",
+        "label": "Search - https://open.spotify.com/track/2nGFzvICaeEWjIrBrL2RAx [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_71",
+        "label": "Search - https://open.spotify.com/track/5qlJg0Wbj3sslxfwiaRNpq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_72",
+        "label": "Search - https://open.spotify.com/track/5ivF4eQBqJiVL5IAE9jRyl [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_73",
+        "label": "Search - https://open.spotify.com/track/285hMzLhJwHVLe9QT9qilk [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_74",
+        "label": "Search - https://open.spotify.com/track/5d4E1hgkLyb7sXr5J3InnM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_75",
+        "label": "Search - https://open.spotify.com/track/6WEBwvsmpaoGxka0tSh5a7 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_76",
+        "label": "Search - https://open.spotify.com/track/3XVBdLihbNbxUwZosxcGuJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_77",
+        "label": "Search - https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_78",
+        "label": "Search - https://open.spotify.com/track/3nqqDo8CcCLke3ZoTgiOKf [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_79",
+        "label": "Search - https://open.spotify.com/track/7GAaTpSoTWUTbP2Yxlt4Hd [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_80",
+        "label": "Search - https://open.spotify.com/track/5B5eTk7DF8KVp1zpQoY1XY [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_81",
+        "label": "Search - https://open.spotify.com/track/5TpPSTItCwtZ8Sltr3vdzm [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_82",
+        "label": "Search - https://open.spotify.com/track/1xqv2O3UMOls1u8mBkBZyn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_83",
+        "label": "Search - https://open.spotify.com/track/7AgkIjdSQjEWQR59A4umy2 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_84",
+        "label": "Search - https://open.spotify.com/track/56vmm78xsrxvFMaJstBPKj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_85",
+        "label": "Search - https://open.spotify.com/track/6q8Hzgy0AUALt14m5hUb1e [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_86",
+        "label": "Search - https://open.spotify.com/track/1NopgVCMVhCKIm64tF7auX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_87",
+        "label": "Search - https://open.spotify.com/track/68HocO7fx9z0MgDU0ZPHro [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_88",
+        "label": "Search - https://open.spotify.com/track/0W4NhJhcqKCqEP2GIpDCDq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_89",
+        "label": "Search - https://open.spotify.com/track/43A8VtuqZuJHn8CCtnSL2l [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_90",
+        "label": "Search - https://open.spotify.com/track/4RvWPyQ5RL0ao9LPZeSouE [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_91",
+        "label": "Search - https://open.spotify.com/track/748yv6bb3l3CcKS45a6SZ8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_92",
+        "label": "Search - https://open.spotify.com/track/4SqWKzw0CbA05TGszDgMlc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_93",
+        "label": "Search - https://open.spotify.com/track/5f9808hpiCpuNyqqdXmpF2 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_94",
+        "label": "Search - https://open.spotify.com/track/4ku53epUdBocSCBRNwf9CA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_95",
+        "label": "Search - https://open.spotify.com/track/0I5Z0p0cLWdyJNC6sqMTwD [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_96",
+        "label": "Search - https://open.spotify.com/track/0MOcNURhC9dUbQ2pIOEaZe [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_97",
+        "label": "Search - https://open.spotify.com/track/49OMJ1prsRA7ZYgrAjz70c [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_98",
+        "label": "Search - https://open.spotify.com/track/20F9JQk0GyC7UNXqAVeHv6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_99",
+        "label": "Search - https://open.spotify.com/track/5hks7kSQAJ1SOfQwkdBZUy [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_100",
+        "label": "Search - https://open.spotify.com/track/6XO3pbrZP9JBJclHt0JiY0 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_101",
+        "label": "Search - https://open.spotify.com/track/7dQC53NiYOY9gKg3Qsu2Bs [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_102",
+        "label": "Search - https://open.spotify.com/track/01MXkFA8sL7at6txavDErt [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_103",
+        "label": "Search - https://open.spotify.com/track/2JoZzpdeP2G6Csfdq5aLXP [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_104",
+        "label": "Search - https://open.spotify.com/track/38mMrNPAJKXMBK2l9actEA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_105",
+        "label": "Search - https://open.spotify.com/track/0ty88JKVXWxbsz6H5D60iR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_106",
+        "label": "Search - https://open.spotify.com/track/5xUnexOUxzzuBzn1bylSzi [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_107",
+        "label": "Search - https://open.spotify.com/track/6OxnToSgslbtjJuNSKSdDQ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_108",
+        "label": "Search - https://open.spotify.com/track/1RQcz6qRKCGuB0oyUjBGod [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_109",
+        "label": "Search - https://open.spotify.com/track/7bxAHKHLd87IHLgeMhgg64 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_110",
+        "label": "Search - https://open.spotify.com/track/6Rk2hVIgI9Fh6hvZT6n0ky [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_111",
+        "label": "Search - https://open.spotify.com/track/6T5GTy1l6dRmagqpNPjdoc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_112",
+        "label": "Search - https://open.spotify.com/track/36CKza28wMxYdjdzji7ine [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_113",
+        "label": "Search - https://open.spotify.com/track/1eT2CjXwFXNx6oY5ydvzKU [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_114",
+        "label": "Search - https://open.spotify.com/track/0mbS3VwRbO6HVBMPXnzOGA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_115",
+        "label": "Search - https://open.spotify.com/track/6TLCS8E1eqp9ab15WWzlNI [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_116",
+        "label": "Search - https://open.spotify.com/track/6HPLeKiNm92RbykX2BDTUB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_117",
+        "label": "Search - https://open.spotify.com/track/6yo9CPGPPLkTMOUfLroiRJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_118",
+        "label": "Search - https://open.spotify.com/track/6zC0mpGYwbNTpk9SKwh08f [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_119",
+        "label": "Search - https://open.spotify.com/track/5uvvDwej15T6Q9rs3MYKBM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_120",
+        "label": "Search - https://open.spotify.com/track/3iGK3VkBMYgN58bgZ3r8wc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_121",
+        "label": "Search - https://open.spotify.com/track/6zWSB11sqCRMTAuWYkccCt [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_122",
+        "label": "Search - https://open.spotify.com/track/57DRDn3OKZyKQniRNAjYIQ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_123",
+        "label": "Search - https://open.spotify.com/track/2EzTLbGTRB1tD47jN509wc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_124",
+        "label": "Search - https://open.spotify.com/track/2LawezPeJhN4AWuSB0GtAU [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_125",
+        "label": "Search - https://open.spotify.com/track/0tKjVEJlX3IZ5L1rEJc5hh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_126",
+        "label": "Search - https://open.spotify.com/track/247ZY28hAphO1hqu124bp3 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_127",
+        "label": "Search - https://open.spotify.com/track/3WUEs51GpcvlgU7lehLgLh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_128",
+        "label": "Search - https://open.spotify.com/track/0RdUX4WE0fO30VnlUbDVL6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_129",
+        "label": "Search - https://open.spotify.com/track/1zng9uqqXoPkmU05nsAlsw [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_130",
+        "label": "Search - https://open.spotify.com/track/2RChe0r2cMoyOvuKobZy44 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_131",
+        "label": "Search - https://open.spotify.com/track/64yrDBpcdwEdNY9loyEGbX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_132",
+        "label": "Search - https://open.spotify.com/track/7snQQk1zcKl8gZ92AnueZW [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_133",
+        "label": "Search - https://open.spotify.com/track/5hj5mKPbazrXJE62rNtOps [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_134",
+        "label": "Search - https://open.spotify.com/track/1Ivyn5M6BXH68fsf5xOGlM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_135",
+        "label": "Search - https://open.spotify.com/track/7rdtBpPpe4knfd7aD98h9X [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_136",
+        "label": "Search - https://open.spotify.com/track/1WrwmNLeltkG6BuXv2DEWS [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_137",
+        "label": "Search - https://open.spotify.com/track/3X7uFMzJrEE0sxn62qd8Ch [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_138",
+        "label": "Search - https://open.spotify.com/track/5jzDnEoTtwzvJfvVx52rDC [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_139",
+        "label": "Search - https://open.spotify.com/track/7wuJGgpTNzbUyn26IOY6rj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_140",
+        "label": "Search - https://open.spotify.com/track/528CAH5pTLq86oZ52fHifA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_141",
+        "label": "Search - https://open.spotify.com/track/6kvoHl80mfCVTv7XnZkjQn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_142",
+        "label": "Search - https://open.spotify.com/track/1lan3CApvveTezmBBGzsGu [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_143",
+        "label": "Search - https://open.spotify.com/track/4iuAGPs5hlZqsKsS0ZnyWB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069933369_144",
+        "label": "Search - https://open.spotify.com/track/135ggzbjOogZ75IQ0LQi8r [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      }
+    ]
+  },
+  {
+    "id": "run_1788069512262",
+    "createdAt": "2026-08-30T05:58:32.262Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 9,
+      "converted_copy": 0,
+      "converted_fallback": 9,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 88,
+      "renamed": 0,
+      "overwritten": 5,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_N3BzVE5hS21K",
+        "label": "Fra Lippo Lippi - Stitches and Burns [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Fra Lippo Lippi - Stitches and Burns.mp3"
+      },
+      {
+        "jobId": "sp_MUZIQ1UxckRB",
+        "label": "krissy & ericka - 1251 [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\krissy & ericka - 1251.mp3"
+      },
+      {
+        "jobId": "sp_MVBEd0w0ZmhQ",
+        "label": "MYMP - I'll Never Get Over You Getting Over Me - Live [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\MYMP - I'll Never Get Over You Getting Over Me - Live.mp3"
+      },
+      {
+        "jobId": "sp_N0V3ejZiSjk3",
+        "label": "Bryan Adams - Heaven [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Bryan Adams - Heaven.mp3"
+      },
+      {
+        "jobId": "sp_MEdqRWhWRkda",
+        "label": "ABBA - Dancing Queen [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\ABBA - Dancing Queen.mp3"
+      },
+      {
+        "jobId": "sp_MEhSRzlEOVpo",
+        "label": "Gino Padilla - Closer You And I [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Gino Padilla - Closer You And I.mp3"
+      },
+      {
+        "jobId": "sp_M3RwSGYwcTJC",
+        "label": "Clair Marlo - 'Til They Take My Heart Away [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Clair Marlo - 'Til They Take My Heart Away.mp3"
+      },
+      {
+        "jobId": "sp_M3gya3NhWEk2",
+        "label": "Shania Twain - You're Still The One [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Shania Twain - You're Still The One.mp3"
+      },
+      {
+        "jobId": "sp_MGNSdW9jUW55",
+        "label": "Carpenters - Love Me For What I Am [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa\\Carpenters - Love Me For What I Am.mp3"
+      },
+      {
+        "jobId": "sp_MHpZUDM1RmZN",
+        "label": "Hugh Grant, Haley Bennett - Way Back Into Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled by user"
+      },
+      {
+        "jobId": "sp_NDJDWDNWaFBz",
+        "label": "Carpenters - I Won't Last A Day Without You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDBTeXQ4UzUz",
+        "label": "Natalie Cole - Starting Over Again [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M0p0UlNVT2o3",
+        "label": "Bic Runga - Sway [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MnFIWUtOa1dw",
+        "label": "Kyla - Love Will Lead You Back [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NlJHOVd5ZUdU",
+        "label": "Scorpions - Always Somewhere (2015 - Remaster) [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MVNmZ3lFaVpP",
+        "label": "REY VALERA - Tayong Dalawa [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NnVEWUNZT2JZ",
+        "label": "Orange & Lemons - Yakap sa Dilim [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NXpNUjQ0Wkg0",
+        "label": "Callalily - Magbalik [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MTROWXJrYmN4",
+        "label": "Moonstar88 - Torete [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_ME1xa1lkR0J6",
+        "label": "Sitti - Para Sa Akin [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NEs4Yk5ZNFJ0",
+        "label": "Sponge Cola - Nakapagtataka [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M3F5elo0V1lk",
+        "label": "Eraserheads - Hard To Believe [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MWlwaEtzUlRx",
+        "label": "APO Hiking Society - When I Met You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NURjWm5rRjhj",
+        "label": "MYMP - You Got It All [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Mms0VGtQU3BR",
+        "label": "MYMP - Kailan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NGpxNUozOWhK",
+        "label": "Rico Blanco - Antukin [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MjVzSWpnNmxs",
+        "label": "Ella May Saison - Till My Heartaches End [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MWx4OGRkR1Q1",
+        "label": "Whitney Houston - Saving All My Love for You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NkNVVFlKUUtj",
+        "label": "Tamia - Officially Missing You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NkpkWkZnN0dC",
+        "label": "MYMP - Set You Free [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NHV2QVJuWklh",
+        "label": "Glenn Frey - The One You Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NTJWSWR5S3Fw",
+        "label": "Bread - Everything I Own [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M2hpczFVa2NJ",
+        "label": "Bread - Aubrey [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NnIxUkJadHhR",
+        "label": "Carpenters - Solitaire [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MDRBdzJqZEhO",
+        "label": "Austin Mahone - All I Ever Need [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NjZMd0RDQTh3",
+        "label": "Eraserheads - Kailan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NldFaHJHVm9v",
+        "label": "Rivermaya - Umaaraw, Umuulan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MWpJbVNUNmho",
+        "label": "Cueshé - Stay [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NHY4UDBHTFZX",
+        "label": "MYMP - Tell Me Where It Hurts [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MGdFeUtuSHZn",
+        "label": "The Cranberries - Linger [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MEl1S05UVmdu",
+        "label": "Rico Blanco - You'll Be Safe Here [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MXRWT2hURk90",
+        "label": "Soapdish - Tensionado [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MnM5RFFCNWZ0",
+        "label": "Rico Blanco - Balisong - Transformed [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MDJWQllySGZW",
+        "label": "Bruno Mars, Anderson .Paak, Silk Sonic - Leave The Door Open [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NEdta3FuM1Y3",
+        "label": "Boyz II Men - On Bended Knee [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MUpTVEpxa1Q1",
+        "label": "The Police - Every Breath You Take [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NTVrM3haeEVy",
+        "label": "MYMP - Especially For You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NG1PampYS0RP",
+        "label": "Kitchie Nadal - Huwag Na Huwag Mong Sasabihin [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MjVtWGNDNk1l",
+        "label": "Imago - Sundo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MEdHZlBoR3VX",
+        "label": "Eraserheads - Alapaap [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NzM0TmNSSkdH",
+        "label": "APO Hiking Society - Ewan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N2hMTHBKNnN0",
+        "label": "APO Hiking Society - Panalangin [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MWNrbkI1T21M",
+        "label": "South Border - Rainbow [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Njh2Z3RSSHI3",
+        "label": "USHER, Alicia Keys - My Boo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MlBUemZYaDVV",
+        "label": "Stephen Speaks - Passenger Seat [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M1p1aUlGbTlu",
+        "label": "Far East Movement, Ryan Tedder, Ruff Loaderz - Rocketeer [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MFFyYThQczR0",
+        "label": "Orange & Lemons - Heaven Knows - This Angel Has Flown [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NkJtNnFVQ1Nh",
+        "label": "Matchbox Twenty - Unwell [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MHZnNFduVVd2",
+        "label": "James Blunt - You're Beautiful [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDJUMlFRdjN4",
+        "label": "Creed - One Last Breath [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MnFMTWY2VHVF",
+        "label": "Jason Mraz, Colbie Caillat - Lucky [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDdCQkk1MUZL",
+        "label": "Backstreet Boys - I Want It That Way [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NEJvZGtkUWsy",
+        "label": "FM Static - Tonight [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MVNLUG1mU1lh",
+        "label": "Keane - Somewhere Only We Know [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NVFwYUd6V3Aw",
+        "label": "The Calling - Wherever You Will Go [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDBMUWlVVVVL",
+        "label": "Hinder - Lips Of An Angel [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MHlhYzBGUGhM",
+        "label": "Keane - Everybody's Changing [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MzdMTlRobEZK",
+        "label": "FM Static - Moment Of Truth [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M1VwUzdrQm5r",
+        "label": "Backstreet Boys - As Long as You Love Me [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N3ZXSHBwdmxs",
+        "label": "Rico Blanco - Your Universe [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Mm5HRnp2SUNh",
+        "label": "Corinne Bailey Rae - Put Your Records On [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NXFsSmcwV2Jq",
+        "label": "Aerosmith - I Don't Want To Miss A Thing - From Armageddon Soundtrack [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NWl2RjRlUUJx",
+        "label": "Jason Mraz - I Won't Give Up [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_Mjg1aE16TGhK",
+        "label": "The Script - Breakeven [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NWQ0RTFoZ2tM",
+        "label": "Anne Murray - You Needed Me [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NldFQnd2c21w",
+        "label": "Maroon 5 - Won't Go Home Without You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M1hWQmRMaWhi",
+        "label": "Alicia Keys - If I Ain't Got You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NlF5YzZmUzRE",
+        "label": "The Goo Goo Dolls - Iris [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_M25xcURvOENj",
+        "label": "The Script - The Man Who Can't Be Moved [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N0dBYVRwU29U",
+        "label": "Lady A - Need You Now [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NUI1ZVRrN0RG",
+        "label": "Hoobastank - The Reason [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NVRwUFNUSXRD",
+        "label": "Green Day - Last Night on Earth [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MXhxdjJPM1VN",
+        "label": "Rivermaya - Kung Ayaw Mo, Huwag Mo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_N0Fna0lqZFNR",
+        "label": "Eraserheads - Fruitcake [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NTZ2bW03OHhz",
+        "label": "babychair - Oh It's You [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NnE4SHpneTBB",
+        "label": "Eraserheads - Huwag Kang Matakot [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MU5vcGdWQ01W",
+        "label": "Eraserheads - With A Smile [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NjhIb2NPN2Z4",
+        "label": "NIKI - Every Summertime [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MFc0TmhKaGNx",
+        "label": "Keyshia Cole - Love [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NDNBOFZ0dXFa",
+        "label": "Vira Talisa - Walking Back Home [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NFJ2V1B5UTVS",
+        "label": "Tears For Fears - Everybody Wants To Rule The World [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NzQ4eXY2YmIz",
+        "label": "Tears For Fears - Head Over Heels [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NFNxV0t6dzBD",
+        "label": "The Walters - I Love You So [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NWY5ODA4aHBp",
+        "label": "juan karlos - Buwan [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_NGt1NTNlcFVk",
+        "label": "Eraserheads - Kaliwete [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_MEk1WjBwMGNM",
+        "label": "Eraserheads - Spoliarium [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_ME1PY05VUmhD",
+        "label": "Eraserheads - Toyang [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      }
+    ]
+  },
+  {
+    "id": "run_1788069167339",
+    "createdAt": "2026-08-30T05:52:47.339Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
+    "summary": {
+      "converted": 0,
+      "converted_copy": 0,
+      "converted_fallback": 0,
+      "skipped": 0,
+      "failed": 8,
+      "canceled": 137,
+      "renamed": 0,
+      "overwritten": 0,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_batch_1788069123360_0",
+        "label": "Search - https://open.spotify.com/track/7psTNaKmJxmF33orqN4a9P [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_1",
+        "label": "Search - https://open.spotify.com/track/1FHCU1rDAeaPsBW9byjJ0Q [MP3]",
+        "status": "Failed",
+        "detail": "ERROR: unable to download video data: HTTP Error 403: Forbidden"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_2",
+        "label": "Search - https://open.spotify.com/track/1PDwL4fhP1gv1vVuUDDCr9 [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_3",
+        "label": "Search - https://open.spotify.com/track/7Ewz6bJ97vUqk5HdkvguFQ [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_4",
+        "label": "Search - https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_5",
+        "label": "Search - https://open.spotify.com/track/0HRG9D9ZhzYrMZhXyiTaID [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_6",
+        "label": "Search - https://open.spotify.com/track/3tpHf0q2BjkEB4ghENFoIo [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_7",
+        "label": "Search - https://open.spotify.com/track/3x2ksaXI6EZUWidE2BiLXy [MP3]",
+        "status": "Failed",
+        "detail": "yt-dlp finished but no output file was produced"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_8",
+        "label": "Search - https://open.spotify.com/track/0cRuocQnySYHxzgva3k2ai [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled by user"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_9",
+        "label": "Search - https://open.spotify.com/track/0zYP35FfMItfaP6c9gcQZB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_10",
+        "label": "Search - https://open.spotify.com/track/42CX3VhPsCG75BFp07r9Vj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_11",
+        "label": "Search - https://open.spotify.com/track/40Syt8S53TbeflxJopZdKv [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_12",
+        "label": "Search - https://open.spotify.com/track/3JtRSUOj7wSAXFG76T89v8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_13",
+        "label": "Search - https://open.spotify.com/track/2qHYKNkWpiomsKC4x1BYG8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_14",
+        "label": "Search - https://open.spotify.com/track/6RG9WyeGTkM1xwI2gzUhbH [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_15",
+        "label": "Search - https://open.spotify.com/track/1SfgyEiZOkKo5K8KnoAolj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_16",
+        "label": "Search - https://open.spotify.com/track/6uDYCYObYXJXoMnCzz8083 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_17",
+        "label": "Search - https://open.spotify.com/track/5zMR44ZH4KVZj4FlhTj3SE [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_18",
+        "label": "Search - https://open.spotify.com/track/14NYrkbcxzarp4y7LlTtQF [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_19",
+        "label": "Search - https://open.spotify.com/track/0MqkYdGBzHx7lnaFvo7doR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_20",
+        "label": "Search - https://open.spotify.com/track/4K8bNY4RtMeNxZ1rJU8u2T [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_21",
+        "label": "Search - https://open.spotify.com/track/3qyzZ4WYdQ7RN8nFlPzmSP [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_22",
+        "label": "Search - https://open.spotify.com/track/1iphKsRTqRl7KZeOZwILGF [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_23",
+        "label": "Search - https://open.spotify.com/track/5DcZnkF8c5uUD6pMTgUyBn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_24",
+        "label": "Search - https://open.spotify.com/track/2k4TkPSpQzb4AIEmvtcaXS [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_25",
+        "label": "Search - https://open.spotify.com/track/4jq5J39hJ28RmDhNp1QkYk [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_26",
+        "label": "Search - https://open.spotify.com/track/25sIjg6llErMXRnoALTRSq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_27",
+        "label": "Search - https://open.spotify.com/track/1lx8ddGT5wCD6W2xmLeRKG [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_28",
+        "label": "Search - https://open.spotify.com/track/6CUTYJQKcDwcQ63EulINUo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_29",
+        "label": "Search - https://open.spotify.com/track/6JdZFg7GBnsrPAqwGpEK4W [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_30",
+        "label": "Search - https://open.spotify.com/track/4uvARnZIajUDXWXPifhK3B [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_31",
+        "label": "Search - https://open.spotify.com/track/52VIdyKqp1pJRSyUQaxKUA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_32",
+        "label": "Search - https://open.spotify.com/track/3his1UkcI0rwrniPDR9kTj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_33",
+        "label": "Search - https://open.spotify.com/track/6r1RBZtxQGZQVP9RSYS07J [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_34",
+        "label": "Search - https://open.spotify.com/track/04Aw2jdHNkLAR9LWUIGf2b [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_35",
+        "label": "Search - https://open.spotify.com/track/66LwDCA8wJpTNXXonCMplI [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_36",
+        "label": "Search - https://open.spotify.com/track/6WEhrGVoouF4bTVxnZAC1X [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_37",
+        "label": "Search - https://open.spotify.com/track/1jImST6hhs1EV45p78RBpM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_38",
+        "label": "Search - https://open.spotify.com/track/4v8P0GLVWoFojZJgecPGcm [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_39",
+        "label": "Search - https://open.spotify.com/track/0gEyKnHvgkrkBM6fbeHdwK [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_40",
+        "label": "Search - https://open.spotify.com/track/0IuKNTVgn9vapnGU44natX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_41",
+        "label": "Search - https://open.spotify.com/track/1tVOhTFOtqVMmsDAJoMeja [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_42",
+        "label": "Search - https://open.spotify.com/track/2s9DQB5ftRcdIRpj3n3pDR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_43",
+        "label": "Search - https://open.spotify.com/track/02VBYrHfVwfEWXk5DXyf0T [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_44",
+        "label": "Search - https://open.spotify.com/track/4Gmkqn3V7IMTkOmmiX7cbb [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_45",
+        "label": "Search - https://open.spotify.com/track/1JSTJqkT5qHq8MDJnJbRE1 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_46",
+        "label": "Search - https://open.spotify.com/track/55k3xZxEr3wIXxeL8dPtcR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_47",
+        "label": "Search - https://open.spotify.com/track/4mOjjXKDOR1sel6APULUaN [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_48",
+        "label": "Search - https://open.spotify.com/track/25mXcC6MeDYaJPjVj5GCWu [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_49",
+        "label": "Search - https://open.spotify.com/track/0GGfPhGuWC2JGc7hlvjLXa [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_50",
+        "label": "Search - https://open.spotify.com/track/734NcRJGGPAz2bDibBY4rD [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_51",
+        "label": "Search - https://open.spotify.com/track/7hLLpJ6stoDmLP4GkjavDh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_52",
+        "label": "Search - https://open.spotify.com/track/1cknB5OmLMuJFmdDzQpCIv [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_53",
+        "label": "Search - https://open.spotify.com/track/68vgtRHr7iZHpzGpon6Jlo [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_54",
+        "label": "Search - https://open.spotify.com/track/2PTzfXh5Ut3hjRrWGyafz6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_55",
+        "label": "Search - https://open.spotify.com/track/3ZuiIFm9nRnkRz8AZAekjJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_56",
+        "label": "Search - https://open.spotify.com/track/0Qra8Ps4tJAZPqRXyehCjc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_57",
+        "label": "Search - https://open.spotify.com/track/6Bm6qUCSatPAqkQllFL7oA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_58",
+        "label": "Search - https://open.spotify.com/track/0vg4WnUWvze6pBOJDTq99k [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_59",
+        "label": "Search - https://open.spotify.com/track/42T2QQv3xgBlpQxaSP7lnK [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_60",
+        "label": "Search - https://open.spotify.com/track/2qLMf6TuEC3ruGJg4SMMN6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_61",
+        "label": "Search - https://open.spotify.com/track/47BBI51FKFwOMlIiX6m8ya [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_62",
+        "label": "Search - https://open.spotify.com/track/4BodkdQk2Ouo6BFbLqoWtG [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_63",
+        "label": "Search - https://open.spotify.com/track/1SKPmfSYaPsETbRHaiA18G [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_64",
+        "label": "Search - https://open.spotify.com/track/5QpaGzWp0hwB5faV8dkbAz [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_65",
+        "label": "Search - https://open.spotify.com/track/40LQiUUUKXVGyNs09lHVjW [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_66",
+        "label": "Search - https://open.spotify.com/track/0yac0FPhLRH9i9lOng3f81 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_67",
+        "label": "Search - https://open.spotify.com/track/37LNThlFJaNmi9SeLrv8H6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_68",
+        "label": "Search - https://open.spotify.com/track/3UpS7kBnkVQYG13pDDFTC4 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_69",
+        "label": "Search - https://open.spotify.com/track/7vWHppvllFJXdXf0xplZum [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_70",
+        "label": "Search - https://open.spotify.com/track/2nGFzvICaeEWjIrBrL2RAx [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_71",
+        "label": "Search - https://open.spotify.com/track/5qlJg0Wbj3sslxfwiaRNpq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_72",
+        "label": "Search - https://open.spotify.com/track/5ivF4eQBqJiVL5IAE9jRyl [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_73",
+        "label": "Search - https://open.spotify.com/track/285hMzLhJwHVLe9QT9qilk [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_74",
+        "label": "Search - https://open.spotify.com/track/5d4E1hgkLyb7sXr5J3InnM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_75",
+        "label": "Search - https://open.spotify.com/track/6WEBwvsmpaoGxka0tSh5a7 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_76",
+        "label": "Search - https://open.spotify.com/track/3XVBdLihbNbxUwZosxcGuJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_77",
+        "label": "Search - https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_78",
+        "label": "Search - https://open.spotify.com/track/3nqqDo8CcCLke3ZoTgiOKf [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_79",
+        "label": "Search - https://open.spotify.com/track/7GAaTpSoTWUTbP2Yxlt4Hd [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_80",
+        "label": "Search - https://open.spotify.com/track/5B5eTk7DF8KVp1zpQoY1XY [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_81",
+        "label": "Search - https://open.spotify.com/track/5TpPSTItCwtZ8Sltr3vdzm [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_82",
+        "label": "Search - https://open.spotify.com/track/1xqv2O3UMOls1u8mBkBZyn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_83",
+        "label": "Search - https://open.spotify.com/track/7AgkIjdSQjEWQR59A4umy2 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_84",
+        "label": "Search - https://open.spotify.com/track/56vmm78xsrxvFMaJstBPKj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_85",
+        "label": "Search - https://open.spotify.com/track/6q8Hzgy0AUALt14m5hUb1e [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_86",
+        "label": "Search - https://open.spotify.com/track/1NopgVCMVhCKIm64tF7auX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_87",
+        "label": "Search - https://open.spotify.com/track/68HocO7fx9z0MgDU0ZPHro [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_88",
+        "label": "Search - https://open.spotify.com/track/0W4NhJhcqKCqEP2GIpDCDq [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_89",
+        "label": "Search - https://open.spotify.com/track/43A8VtuqZuJHn8CCtnSL2l [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_90",
+        "label": "Search - https://open.spotify.com/track/4RvWPyQ5RL0ao9LPZeSouE [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_91",
+        "label": "Search - https://open.spotify.com/track/748yv6bb3l3CcKS45a6SZ8 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_92",
+        "label": "Search - https://open.spotify.com/track/4SqWKzw0CbA05TGszDgMlc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_93",
+        "label": "Search - https://open.spotify.com/track/5f9808hpiCpuNyqqdXmpF2 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_94",
+        "label": "Search - https://open.spotify.com/track/4ku53epUdBocSCBRNwf9CA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_95",
+        "label": "Search - https://open.spotify.com/track/0I5Z0p0cLWdyJNC6sqMTwD [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_96",
+        "label": "Search - https://open.spotify.com/track/0MOcNURhC9dUbQ2pIOEaZe [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_97",
+        "label": "Search - https://open.spotify.com/track/49OMJ1prsRA7ZYgrAjz70c [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_98",
+        "label": "Search - https://open.spotify.com/track/20F9JQk0GyC7UNXqAVeHv6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_99",
+        "label": "Search - https://open.spotify.com/track/5hks7kSQAJ1SOfQwkdBZUy [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_100",
+        "label": "Search - https://open.spotify.com/track/6XO3pbrZP9JBJclHt0JiY0 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_101",
+        "label": "Search - https://open.spotify.com/track/7dQC53NiYOY9gKg3Qsu2Bs [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_102",
+        "label": "Search - https://open.spotify.com/track/01MXkFA8sL7at6txavDErt [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_103",
+        "label": "Search - https://open.spotify.com/track/2JoZzpdeP2G6Csfdq5aLXP [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_104",
+        "label": "Search - https://open.spotify.com/track/38mMrNPAJKXMBK2l9actEA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_105",
+        "label": "Search - https://open.spotify.com/track/0ty88JKVXWxbsz6H5D60iR [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_106",
+        "label": "Search - https://open.spotify.com/track/5xUnexOUxzzuBzn1bylSzi [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_107",
+        "label": "Search - https://open.spotify.com/track/6OxnToSgslbtjJuNSKSdDQ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_108",
+        "label": "Search - https://open.spotify.com/track/1RQcz6qRKCGuB0oyUjBGod [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_109",
+        "label": "Search - https://open.spotify.com/track/7bxAHKHLd87IHLgeMhgg64 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_110",
+        "label": "Search - https://open.spotify.com/track/6Rk2hVIgI9Fh6hvZT6n0ky [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_111",
+        "label": "Search - https://open.spotify.com/track/6T5GTy1l6dRmagqpNPjdoc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_112",
+        "label": "Search - https://open.spotify.com/track/36CKza28wMxYdjdzji7ine [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_113",
+        "label": "Search - https://open.spotify.com/track/1eT2CjXwFXNx6oY5ydvzKU [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_114",
+        "label": "Search - https://open.spotify.com/track/0mbS3VwRbO6HVBMPXnzOGA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_115",
+        "label": "Search - https://open.spotify.com/track/6TLCS8E1eqp9ab15WWzlNI [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_116",
+        "label": "Search - https://open.spotify.com/track/6HPLeKiNm92RbykX2BDTUB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_117",
+        "label": "Search - https://open.spotify.com/track/6yo9CPGPPLkTMOUfLroiRJ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_118",
+        "label": "Search - https://open.spotify.com/track/6zC0mpGYwbNTpk9SKwh08f [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_119",
+        "label": "Search - https://open.spotify.com/track/5uvvDwej15T6Q9rs3MYKBM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_120",
+        "label": "Search - https://open.spotify.com/track/3iGK3VkBMYgN58bgZ3r8wc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_121",
+        "label": "Search - https://open.spotify.com/track/6zWSB11sqCRMTAuWYkccCt [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_122",
+        "label": "Search - https://open.spotify.com/track/57DRDn3OKZyKQniRNAjYIQ [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_123",
+        "label": "Search - https://open.spotify.com/track/2EzTLbGTRB1tD47jN509wc [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_124",
+        "label": "Search - https://open.spotify.com/track/2LawezPeJhN4AWuSB0GtAU [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_125",
+        "label": "Search - https://open.spotify.com/track/0tKjVEJlX3IZ5L1rEJc5hh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_126",
+        "label": "Search - https://open.spotify.com/track/247ZY28hAphO1hqu124bp3 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_127",
+        "label": "Search - https://open.spotify.com/track/3WUEs51GpcvlgU7lehLgLh [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_128",
+        "label": "Search - https://open.spotify.com/track/0RdUX4WE0fO30VnlUbDVL6 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_129",
+        "label": "Search - https://open.spotify.com/track/1zng9uqqXoPkmU05nsAlsw [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_130",
+        "label": "Search - https://open.spotify.com/track/2RChe0r2cMoyOvuKobZy44 [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_131",
+        "label": "Search - https://open.spotify.com/track/64yrDBpcdwEdNY9loyEGbX [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_132",
+        "label": "Search - https://open.spotify.com/track/7snQQk1zcKl8gZ92AnueZW [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_133",
+        "label": "Search - https://open.spotify.com/track/5hj5mKPbazrXJE62rNtOps [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_134",
+        "label": "Search - https://open.spotify.com/track/1Ivyn5M6BXH68fsf5xOGlM [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_135",
+        "label": "Search - https://open.spotify.com/track/7rdtBpPpe4knfd7aD98h9X [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_136",
+        "label": "Search - https://open.spotify.com/track/1WrwmNLeltkG6BuXv2DEWS [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_137",
+        "label": "Search - https://open.spotify.com/track/3X7uFMzJrEE0sxn62qd8Ch [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_138",
+        "label": "Search - https://open.spotify.com/track/5jzDnEoTtwzvJfvVx52rDC [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_139",
+        "label": "Search - https://open.spotify.com/track/7wuJGgpTNzbUyn26IOY6rj [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_140",
+        "label": "Search - https://open.spotify.com/track/528CAH5pTLq86oZ52fHifA [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_141",
+        "label": "Search - https://open.spotify.com/track/6kvoHl80mfCVTv7XnZkjQn [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_142",
+        "label": "Search - https://open.spotify.com/track/1lan3CApvveTezmBBGzsGu [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_143",
+        "label": "Search - https://open.spotify.com/track/4iuAGPs5hlZqsKsS0ZnyWB [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      },
+      {
+        "jobId": "sp_batch_1788069123360_144",
+        "label": "Search - https://open.spotify.com/track/135ggzbjOogZ75IQ0LQi8r [MP3]",
+        "status": "Canceled",
+        "detail": "Canceled before start"
+      }
+    ]
+  },
+  {
+    "id": "run_1780398858646",
+    "createdAt": "2026-06-02T11:14:18.646Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\Downloads",
+    "summary": {
+      "converted": 1,
+      "converted_copy": 0,
+      "converted_fallback": 1,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 0,
+      "renamed": 0,
+      "overwritten": 0,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_NVFqd25mT1hi",
+        "label": "Cinderella - Bato Sa Buhangin [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\Downloads\\Cinderella - Bato Sa Buhangin.mp3"
+      }
+    ]
+  },
+  {
+    "id": "run_1780398701272",
+    "createdAt": "2026-06-02T11:11:41.272Z",
+    "mode": "spotify",
+    "outputDir": "C:\\Users\\nyanc\\Downloads",
+    "summary": {
+      "converted": 1,
+      "converted_copy": 0,
+      "converted_fallback": 1,
+      "skipped": 0,
+      "failed": 0,
+      "canceled": 0,
+      "renamed": 0,
+      "overwritten": 0,
+      "skipped_existing": 0
+    },
+    "jobs": [
+      {
+        "jobId": "sp_MkVvT1pueE5n",
+        "label": "Soundgarden - Black Hole Sun [MP3]",
+        "status": "Done",
+        "outputPath": "C:\\Users\\nyanc\\Downloads\\Soundgarden - Black Hole Sun.mp3"
+      }
+    ]
+  }
+]

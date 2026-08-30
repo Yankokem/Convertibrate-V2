@@ -37,6 +37,21 @@ onMounted(async () => {
 
 .layout.startup-layout {
   grid-template-columns: 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout.startup-layout .content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout.startup-layout .main {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
 }
 
 .content {

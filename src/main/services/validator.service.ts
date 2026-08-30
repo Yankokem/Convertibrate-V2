@@ -60,6 +60,10 @@ export function normalizeSettings(input: Partial<AppSettings>): AppSettings {
   merged.ffprobe_path = (merged.ffprobe_path ?? '').trim()
   merged.output_dir = (merged.output_dir ?? '').trim()
   merged.youtube_output_dir = (merged.youtube_output_dir ?? '').trim()
+  merged.spotify_client_id = (merged.spotify_client_id ?? '').trim()
+  merged.spotify_client_secret = (merged.spotify_client_secret ?? '').trim()
+  merged.download_lrc_files = typeof merged.download_lrc_files === 'boolean' ? merged.download_lrc_files : DEFAULT_SETTINGS.download_lrc_files
+  merged.embed_lyrics = typeof merged.embed_lyrics === 'boolean' ? merged.embed_lyrics : DEFAULT_SETTINGS.embed_lyrics
 
   return merged
 }

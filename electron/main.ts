@@ -41,11 +41,27 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
-      devTools: Boolean(VITE_DEV_SERVER_URL),
+      devTools: true,
       preload: path.join(__dirname, 'preload.mjs'),
     },
   })
   win.setMenuBarVisibility(false)
+
+  win.webContents.on('before-input-event', (event, input) => {
+    const isShortcut =
+      input.key === 'F12' ||
+      (input.control && input.shift && input.key.toLowerCase() === 'i') ||
+      (input.meta && input.alt && input.key.toLowerCase() === 'i')
+
+    if (isShortcut && input.type === 'keyDown') {
+      if (win?.webContents.isDevToolsOpened()) {
+        win?.webContents.closeDevTools()
+      } else {
+        win?.webContents.openDevTools({ mode: 'detach' })
+      }
+      event.preventDefault()
+    }
+  })
 
   if (VITE_DEV_SERVER_URL) {
     win.loadURL(VITE_DEV_SERVER_URL)

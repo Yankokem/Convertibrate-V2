@@ -19,6 +19,10 @@ const form = reactive({
   profile: 'Web' as 'Archive' | 'Web' | 'Fast',
   theme_mode: 'Auto' as 'Auto' | 'Light' | 'Dark',
   last_mode: 'local' as 'local' | 'youtube',
+  spotify_client_id: '',
+  spotify_client_secret: '',
+  download_lrc_files: true,
+  embed_lyrics: true,
 })
 
 const errors = computed(() => validateSettings(form))
@@ -137,6 +141,40 @@ const pickFolder = async (field: 'output_dir' | 'youtube_output_dir'): Promise<v
       <p class="meta">Fallback behavior is configured here and applies globally to converter runs.</p>
 
       <button type="button" class="accent" @click="saveAll">Save Settings</button>
+    </article>
+
+    <article class="card panel">
+      <h3>Spotify Integration</h3>
+      <p class="meta">Optional. Required only to retrieve full Spotify playlists and albums (credentials-free mode still supports individual track links).</p>
+
+      <label>
+        <span>Spotify Client ID</span>
+        <input v-model="form.spotify_client_id" type="text" placeholder="Client ID" />
+      </label>
+
+      <label>
+        <span>Spotify Client Secret</span>
+        <input v-model="form.spotify_client_secret" type="password" placeholder="Client Secret" />
+      </label>
+
+      <p class="meta">Create a developer app on the <a href="https://developer.spotify.com/dashboard" target="_blank" class="spotify-link">Spotify Developer Dashboard</a> to obtain credentials.</p>
+    </article>
+
+    <article class="card panel">
+      <h3>Lyrics & Subtitles</h3>
+      <p class="meta">Automatically fetch time-synchronized karaoke subtitles and lyrics for downloaded music.</p>
+
+      <label class="check">
+        <input v-model="form.download_lrc_files" type="checkbox" />
+        <span>Save synced lyrics (.lrc companion file)</span>
+      </label>
+
+      <label class="check">
+        <input v-model="form.embed_lyrics" type="checkbox" />
+        <span>Embed lyrics into audio file tags</span>
+      </label>
+
+      <p class="meta">Synced .lrc files are automatically detected by VLC, Poweramp, Musicolet, Foobar2000, and car media players.</p>
     </article>
   </section>
 </template>

@@ -62,6 +62,9 @@ button:hover {
 }
 
 button:disabled {
+  background: var(--panel-3) !important;
+  color: var(--muted) !important;
+  border-color: var(--line) !important;
   opacity: 0.55;
   cursor: not-allowed;
 }

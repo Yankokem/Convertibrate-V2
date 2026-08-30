@@ -15,6 +15,9 @@ const title = computed(() => {
   if (route.path === '/converter/youtube') {
     return 'YouTube MP3/MP4 Downloader'
   }
+  if (route.path === '/converter/spotify') {
+    return 'Spotify Music Downloader'
+  }
   if (route.path === '/converter/image-converter') {
     return 'Image Format Converter'
   }

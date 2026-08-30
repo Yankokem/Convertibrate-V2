@@ -1,13 +1,15 @@
 {
   "ffmpeg_path": "C:\\Users\\nyanc\\OneDrive\\Desktop\\wow!\\Convertibrate\\Convertibrate\\bin\\ffmpeg.exe",
   "ffprobe_path": "C:\\Users\\nyanc\\OneDrive\\Desktop\\wow!\\Convertibrate\\Convertibrate\\bin\\ffprobe.exe",
-  "output_dir": "",
-  "youtube_output_dir": "",
+  "output_dir": "C:\\Users\\nyanc\\Downloads\\Convertibrate",
+  "youtube_output_dir": "C:\\Users\\nyanc\\OneDrive\\Desktop\\papa",
   "youtube_format": "MP3",
   "allow_lossless_fallback": true,
   "conflict_policy": "ask",
   "open_folder_on_complete": true,
   "profile": "Web",
   "theme_mode": "Auto",
-  "last_mode": "youtube"
+  "last_mode": "youtube",
+  "spotify_client_id": "2bbfb618cfea4553890a6205c387996e",
+  "spotify_client_secret": "f6b0b58b97db422280041abef47d1618"
 }

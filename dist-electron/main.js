@@ -13,7 +13,8 @@ import require$$0$3 from "fs";
 import require$$1$1 from "url";
 import require$$2$1 from "os";
 import require$$3 from "path";
-const APP_MODES = ["local", "youtube"];
+import { createRequire } from "node:module";
+const APP_MODES = ["local", "youtube", "spotify"];
 const YOUTUBE_FORMATS = ["MP3", "MP4"];
 const FALLBACK_PROFILES = ["Archive", "Web", "Fast"];
 const CONFLICT_POLICIES = ["ask", "rename", "skip", "overwrite"];
@@ -29,7 +30,11 @@ const DEFAULT_SETTINGS = {
   open_folder_on_complete: true,
   profile: "Web",
   theme_mode: "Auto",
-  last_mode: "local"
+  last_mode: "local",
+  spotify_client_id: "",
+  spotify_client_secret: "",
+  download_lrc_files: true,
+  embed_lyrics: true
 };
 const IPC = {
   SETTINGS_GET: "settings:get",
@@ -44,6 +49,8 @@ const IPC = {
   YOUTUBE_EXTRACT: "youtube:extract-jobs",
   LOCAL_START: "conversion:local:start",
   YOUTUBE_START: "conversion:youtube:start",
+  SPOTIFY_EXTRACT: "spotify:extract-jobs",
+  SPOTIFY_START: "conversion:spotify:start",
   IMAGE_TO_PDF_START: "conversion:image-to-pdf:start",
   WORD_TO_PDF_START: "conversion:word-to-pdf:start",
   IMAGE_CONVERT_START: "conversion:image-convert:start",
@@ -679,6 +686,10 @@ function normalizeSettings(input) {
   merged.ffprobe_path = (merged.ffprobe_path ?? "").trim();
   merged.output_dir = (merged.output_dir ?? "").trim();
   merged.youtube_output_dir = (merged.youtube_output_dir ?? "").trim();
+  merged.spotify_client_id = (merged.spotify_client_id ?? "").trim();
+  merged.spotify_client_secret = (merged.spotify_client_secret ?? "").trim();
+  merged.download_lrc_files = typeof merged.download_lrc_files === "boolean" ? merged.download_lrc_files : DEFAULT_SETTINGS.download_lrc_files;
+  merged.embed_lyrics = typeof merged.embed_lyrics === "boolean" ? merged.embed_lyrics : DEFAULT_SETTINGS.embed_lyrics;
   return merged;
 }
 function readJsonFile(filePath, fallback) {
@@ -700,6 +711,18 @@ function getSettings() {
   const settingsPath = resolveSettingsFilePath();
   const loaded = readJsonFile(settingsPath, DEFAULT_SETTINGS);
   const normalized = normalizeSettings(loaded);
+  let defaultOutputDir = "";
+  try {
+    defaultOutputDir = path.join(app.getPath("downloads"), "Convertibrate");
+  } catch {
+    defaultOutputDir = path.join(os$1.homedir(), "Downloads", "Convertibrate");
+  }
+  if (!normalized.output_dir) {
+    normalized.output_dir = defaultOutputDir;
+  }
+  if (!normalized.youtube_output_dir) {
+    normalized.youtube_output_dir = defaultOutputDir;
+  }
   const resolved = resolveTools(normalized);
   if (!normalized.ffmpeg_path && resolved.ffmpegPath) {
     normalized.ffmpeg_path = resolved.ffmpegPath;
@@ -707,7 +730,7 @@ function getSettings() {
   if (!normalized.ffprobe_path && resolved.ffprobePath) {
     normalized.ffprobe_path = resolved.ffprobePath;
   }
-  if (!existsSync(settingsPath) || loaded.ffmpeg_path !== normalized.ffmpeg_path || loaded.ffprobe_path !== normalized.ffprobe_path) {
+  if (!existsSync(settingsPath) || loaded.ffmpeg_path !== normalized.ffmpeg_path || loaded.ffprobe_path !== normalized.ffprobe_path || loaded.output_dir !== normalized.output_dir || loaded.youtube_output_dir !== normalized.youtube_output_dir) {
     writeJsonFile(settingsPath, normalized);
   }
   return normalized;
@@ -45904,6 +45927,794 @@ async function runYoutubeConversion(context2) {
   }
   return { summary, historyJobs };
 }
+const USER_AGENT = "Convertibrate/1.0.0 (https://github.com/Yankokem/Convertibrate)";
+function cleanTitleForSearch(title) {
+  return title.replace(/\s*-\s*Live.*$/i, "").replace(/\s*\(Live.*?\)/gi, "").replace(/\s*\(Remastered.*?\)/gi, "").replace(/\s*-\s*Remastered.*$/i, "").replace(/\s*\(feat\..*?\)/gi, "").replace(/\s*\[.*?\]/g, "").trim();
+}
+async function fetchLyrics(params) {
+  const cleanTitle = cleanTitleForSearch(params.title);
+  const artist = params.artist.trim();
+  try {
+    const query = new URLSearchParams({
+      artist_name: artist,
+      track_name: cleanTitle
+    });
+    if (params.album) query.set("album_name", params.album);
+    if (params.duration && params.duration > 0) query.set("duration", Math.round(params.duration).toString());
+    const res = await fetch(`https://lrclib.net/api/get?${query.toString()}`, {
+      headers: { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(4e3)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.syncedLyrics || data.plainLyrics) {
+        return {
+          syncedLyrics: data.syncedLyrics || null,
+          plainLyrics: data.plainLyrics || null,
+          source: "lrclib"
+        };
+      }
+    }
+  } catch {
+  }
+  try {
+    const query = new URLSearchParams({
+      q: `${artist} ${cleanTitle}`
+    });
+    const res = await fetch(`https://lrclib.net/api/search?${query.toString()}`, {
+      headers: { "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(4e3)
+    });
+    if (res.ok) {
+      const items = await res.json();
+      if (Array.isArray(items) && items.length > 0) {
+        const withSynced = items.find((i) => Boolean(i.syncedLyrics)) || items[0];
+        if (withSynced && (withSynced.syncedLyrics || withSynced.plainLyrics)) {
+          return {
+            syncedLyrics: withSynced.syncedLyrics || null,
+            plainLyrics: withSynced.plainLyrics || null,
+            source: "lrclib"
+          };
+        }
+      }
+    }
+  } catch {
+  }
+  return {
+    syncedLyrics: null,
+    plainLyrics: null,
+    source: null
+  };
+}
+async function saveLrcFile(audioOutputPath, syncedLyrics) {
+  const dir = path.dirname(audioOutputPath);
+  const baseName = path.basename(audioOutputPath, path.extname(audioOutputPath));
+  const lrcPath = path.join(dir, `${baseName}.lrc`);
+  await promises$8.writeFile(lrcPath, syncedLyrics.trim() + "\n", "utf-8");
+  return lrcPath;
+}
+const require$1 = createRequire(import.meta.url);
+const spotifyUrlInfo = require$1("spotify-url-info");
+const { getTracks: getSpotifyInfoTracks, getPreview: getSpotifyInfoPreview, getData: getSpotifyInfoData } = spotifyUrlInfo(fetch);
+function parseSpotifyUrl(url2) {
+  const clean = url2.trim();
+  const uriMatch = clean.match(/^spotify:(track|playlist|album):([a-zA-Z0-9]{22})/);
+  if (uriMatch) {
+    return { type: uriMatch[1], id: uriMatch[2] };
+  }
+  const urlMatch = clean.match(/open\.spotify\.com\/(track|playlist|album)\/([a-zA-Z0-9]{22})/);
+  if (urlMatch) {
+    return { type: urlMatch[1], id: urlMatch[2] };
+  }
+  return null;
+}
+async function getSpotifyAccessToken(clientId, clientSecret) {
+  const creds = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
+  const res = await fetch("https://accounts.spotify.com/api/token", {
+    method: "POST",
+    headers: {
+      "Authorization": `Basic ${creds}`,
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "grant_type=client_credentials"
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Spotify access token request failed: ${text || res.statusText}`);
+  }
+  const payload = await res.json();
+  return payload.access_token;
+}
+async function resolveTrackIndividualMetadata(params) {
+  var _a;
+  let coverUrl = "";
+  let album = params.fallbackAlbum;
+  if (params.trackId) {
+    try {
+      const prev = await getSpotifyInfoPreview(`https://open.spotify.com/track/${params.trackId}`);
+      if (prev && prev.image && !prev.image.includes("mosaic.scdn.co")) {
+        coverUrl = prev.image;
+      }
+    } catch {
+    }
+  }
+  try {
+    const query = encodeURIComponent(`${params.artist} ${params.title}`);
+    const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=1`, {
+      signal: AbortSignal.timeout(3e3)
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const item = (_a = json.results) == null ? void 0 : _a[0];
+      if (item) {
+        if (item.collectionName) {
+          album = sanitizeFilename(item.collectionName);
+        }
+        if (!coverUrl && item.artworkUrl100) {
+          coverUrl = item.artworkUrl100.replace("100x100bb", "600x600bb");
+        }
+      }
+    }
+  } catch {
+  }
+  return {
+    album: album || params.fallbackAlbum,
+    coverUrl: coverUrl || params.fallbackCover
+  };
+}
+async function enrichPlaylistTracksWithIndividualMetadata(jobs, fallbackAlbum, fallbackCover) {
+  console.log(`[Spotify Metadata] Resolving individual album covers & metadata for ${jobs.length} tracks...`);
+  const chunkSize = 15;
+  const enriched = [];
+  for (let i = 0; i < jobs.length; i += chunkSize) {
+    const chunk2 = jobs.slice(i, i + chunkSize);
+    const chunkResults = await Promise.all(
+      chunk2.map(async (job) => {
+        const trackId = job.sourceUrl.replace(/^https:\/\/open\.spotify\.com\/track\//, "");
+        const meta = await resolveTrackIndividualMetadata({
+          artist: job.artist,
+          title: job.title,
+          trackId,
+          fallbackAlbum,
+          fallbackCover
+        });
+        return {
+          ...job,
+          album: meta.album,
+          coverUrl: meta.coverUrl
+        };
+      })
+    );
+    enriched.push(...chunkResults);
+  }
+  console.log(`[Spotify Metadata] Finished resolving ${enriched.length} track covers.`);
+  return enriched;
+}
+async function extractSpotifyJobs(params) {
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k;
+  console.log("\n========================================");
+  console.log(`[Spotify Extract] Processing URL: ${params.url}`);
+  console.log("========================================");
+  const parsed = parseSpotifyUrl(params.url);
+  if (!parsed) {
+    console.error(`[Spotify Extract Error] Invalid Spotify URL format: "${params.url}"`);
+    throw new Error("Please enter a valid Spotify track, playlist, or album link.");
+  }
+  console.log(`[Spotify Extract] Recognized type: "${parsed.type}" (ID: ${parsed.id})`);
+  if (parsed.type === "track") {
+    try {
+      console.log(`[Spotify Extract] Fetching track metadata for: ${params.url}`);
+      const preview = await getSpotifyInfoPreview(params.url);
+      const tracks = await getSpotifyInfoTracks(params.url);
+      let albumName = "";
+      try {
+        const rawData = await getSpotifyInfoData(params.url);
+        albumName = ((_a = rawData == null ? void 0 : rawData.album) == null ? void 0 : _a.name) || "";
+      } catch {
+        albumName = "Single";
+      }
+      const title = sanitizeFilename(preview.title || "Track");
+      const artist = sanitizeFilename(preview.artist || "Unknown Artist");
+      let album = sanitizeFilename(albumName || "Single");
+      let coverUrl = preview.image || "";
+      if (!coverUrl || album === "Single" || album === "Unknown Album") {
+        const meta = await resolveTrackIndividualMetadata({
+          artist,
+          title,
+          trackId: parsed.id,
+          fallbackAlbum: album,
+          fallbackCover: coverUrl
+        });
+        album = meta.album;
+        coverUrl = meta.coverUrl;
+      }
+      const duration = ((_b = tracks[0]) == null ? void 0 : _b.duration) ? Math.floor(tracks[0].duration / 1e3) : 0;
+      const trackJob = {
+        jobId: `sp_${Buffer.from(parsed.id).toString("base64url").slice(0, 12)}`,
+        title,
+        artist,
+        album,
+        duration,
+        coverUrl,
+        sourceUrl: params.url,
+        targetExtension: ".mp3",
+        label: `${artist} - ${title} [MP3]`
+      };
+      console.log(`[Spotify Extract] Successfully extracted track: "${trackJob.label}" (${duration}s)`);
+      return [trackJob];
+    } catch (err2) {
+      console.error(`[Spotify Extract Error] Failed to extract track: ${err2.message || err2}`);
+      throw new Error(`Failed to extract track metadata: ${err2.message || err2}`);
+    }
+  }
+  if (params.clientId && params.clientSecret) {
+    console.log(`[Spotify Extract] Attempting full extraction via Official Spotify Web API for ${parsed.type}...`);
+    try {
+      const token = await getSpotifyAccessToken(params.clientId, params.clientSecret);
+      if (parsed.type === "playlist") {
+        let url2 = `https://api.spotify.com/v1/playlists/${parsed.id}/tracks?limit=100`;
+        let jobs = [];
+        let page = 1;
+        while (url2) {
+          console.log(`[Spotify API] Fetching playlist page ${page}...`);
+          const res = await fetch(url2, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => res.statusText);
+            console.warn(`[Spotify API Notice] HTTP ${res.status} on ${url2}: ${errText}`);
+            throw new Error(`Spotify API returned ${res.status}: ${res.statusText}`);
+          }
+          const payload = await res.json();
+          for (const item of payload.items) {
+            if (!item.track || !item.track.id) continue;
+            const t = item.track;
+            const title = sanitizeFilename(t.name);
+            const artist = sanitizeFilename(t.artists.map((a) => a.name).join(" & ") || "Unknown Artist");
+            const album = sanitizeFilename(((_c = t.album) == null ? void 0 : _c.name) || "Unknown Album");
+            const duration = Math.floor(t.duration_ms / 1e3);
+            const coverUrl = ((_f = (_e = (_d = t.album) == null ? void 0 : _d.images) == null ? void 0 : _e[0]) == null ? void 0 : _f.url) || "";
+            const sourceUrl = `https://open.spotify.com/track/${t.id}`;
+            jobs.push({
+              jobId: `sp_${Buffer.from(t.id).toString("base64url").slice(0, 12)}`,
+              title,
+              artist,
+              album,
+              duration,
+              coverUrl,
+              sourceUrl,
+              targetExtension: ".mp3",
+              label: `${artist} - ${title} [MP3]`
+            });
+          }
+          url2 = payload.next || "";
+          page++;
+        }
+        if (jobs.length > 0) {
+          console.log(`[Spotify Extract] Successfully extracted all ${jobs.length} tracks via Spotify Web API!`);
+          return jobs;
+        }
+      } else {
+        const albumRes = await fetch(`https://api.spotify.com/v1/albums/${parsed.id}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!albumRes.ok) {
+          const errText = await albumRes.text().catch(() => albumRes.statusText);
+          console.warn(`[Spotify API Notice] HTTP ${albumRes.status} on album: ${errText}`);
+          throw new Error(`Spotify API returned ${albumRes.status}: ${albumRes.statusText}`);
+        }
+        const albumJson = await albumRes.json();
+        const album = sanitizeFilename(albumJson.name);
+        const coverUrl = ((_h = (_g = albumJson.images) == null ? void 0 : _g[0]) == null ? void 0 : _h.url) || "";
+        const jobs = [];
+        let nextUrl = albumJson.tracks.next;
+        const addTracks = (items) => {
+          for (const t of items) {
+            if (!t.id) continue;
+            const title = sanitizeFilename(t.name);
+            const artist = sanitizeFilename(t.artists.map((a) => a.name).join(" & ") || "Unknown Artist");
+            const duration = Math.floor(t.duration_ms / 1e3);
+            const sourceUrl = `https://open.spotify.com/track/${t.id}`;
+            jobs.push({
+              jobId: `sp_${Buffer.from(t.id).toString("base64url").slice(0, 12)}`,
+              title,
+              artist,
+              album,
+              duration,
+              coverUrl,
+              sourceUrl,
+              targetExtension: ".mp3",
+              label: `${artist} - ${title} [MP3]`
+            });
+          }
+        };
+        addTracks(albumJson.tracks.items);
+        while (nextUrl) {
+          const res = await fetch(nextUrl, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (!res.ok) break;
+          const payload = await res.json();
+          addTracks(payload.items);
+          nextUrl = payload.next;
+        }
+        if (jobs.length > 0) {
+          console.log(`[Spotify Extract] Successfully extracted ${jobs.length} tracks from album via Spotify Web API!`);
+          return jobs;
+        }
+      }
+    } catch (apiErr) {
+      console.warn(`[Spotify Extract Notice] Official API attempt encountered: ${apiErr.message || apiErr}. Falling back to web scraper...`);
+    }
+  }
+  console.log(`[Spotify Extract] Attempting web scraper extraction for ${parsed.type}...`);
+  try {
+    const [preview, rawData, tracks] = await Promise.all([
+      getSpotifyInfoPreview(params.url).catch((e) => {
+        console.warn(`[Spotify Extract Debug] Preview fetch notice: ${e.message}`);
+        return null;
+      }),
+      getSpotifyInfoData(params.url).catch((e) => {
+        console.warn(`[Spotify Extract Debug] Data fetch notice: ${e.message}`);
+        return null;
+      }),
+      getSpotifyInfoTracks(params.url).catch((e) => {
+        console.warn(`[Spotify Extract Debug] Tracks fetch notice: ${e.message}`);
+        return [];
+      })
+    ]);
+    const collectionName = (rawData == null ? void 0 : rawData.title) || (rawData == null ? void 0 : rawData.name) || (preview == null ? void 0 : preview.title) || (parsed.type === "playlist" ? "Playlist" : "Album");
+    const coverUrl = (preview == null ? void 0 : preview.image) || ((_k = (_j = (_i = rawData == null ? void 0 : rawData.coverArt) == null ? void 0 : _i.sources) == null ? void 0 : _j[0]) == null ? void 0 : _k.url) || "";
+    let jobs = [];
+    if ((rawData == null ? void 0 : rawData.trackList) && Array.isArray(rawData.trackList) && rawData.trackList.length > 0) {
+      for (const t of rawData.trackList) {
+        const trackId = t.uri ? t.uri.replace(/^spotify:track:/, "") : t.uid || Math.random().toString(36).slice(2);
+        const title = sanitizeFilename(t.title || "Track");
+        const artist = sanitizeFilename(t.subtitle || "Unknown Artist");
+        const album = sanitizeFilename(collectionName);
+        const duration = t.duration ? Math.floor(t.duration / 1e3) : 0;
+        const sourceUrl = t.uri ? `https://open.spotify.com/track/${trackId}` : params.url;
+        jobs.push({
+          jobId: `sp_${Buffer.from(trackId).toString("base64url").slice(0, 12)}`,
+          title,
+          artist,
+          album,
+          duration,
+          coverUrl,
+          sourceUrl,
+          targetExtension: ".mp3",
+          label: `${artist} - ${title} [MP3]`
+        });
+      }
+    } else if (tracks && tracks.length > 0) {
+      for (const t of tracks) {
+        const trackId = t.uri ? t.uri.replace(/^spotify:track:/, "") : Math.random().toString(36).slice(2);
+        const title = sanitizeFilename(t.name || "Track");
+        const artist = sanitizeFilename(t.artist || "Unknown Artist");
+        const album = sanitizeFilename(collectionName);
+        const duration = t.duration ? Math.floor(t.duration / 1e3) : 0;
+        const sourceUrl = t.uri ? `https://open.spotify.com/track/${trackId}` : params.url;
+        jobs.push({
+          jobId: `sp_${Buffer.from(trackId).toString("base64url").slice(0, 12)}`,
+          title,
+          artist,
+          album,
+          duration,
+          coverUrl,
+          sourceUrl,
+          targetExtension: ".mp3",
+          label: `${artist} - ${title} [MP3]`
+        });
+      }
+    }
+    if (jobs.length > 0) {
+      if (parsed.type === "playlist") {
+        jobs = await enrichPlaylistTracksWithIndividualMetadata(jobs, collectionName, coverUrl);
+      }
+      console.log(`[Spotify Extract] Extracted ${jobs.length} tracks from "${collectionName}" via web scraper.`);
+      return jobs;
+    }
+  } catch (webErr) {
+    console.error(`[Spotify Extract Error] Web scraper failed: ${webErr.message || webErr}`);
+  }
+  console.error(`[Spotify Extract Error] Could not extract tracks from Spotify link: ${params.url}`);
+  throw new Error(`Could not extract tracks from Spotify ${parsed.type}. Please check the link or try again.`);
+}
+async function fetchMusicBrainzMbid(title, artist) {
+  const query = `recording:"${title.replace(/"/g, "")}" AND artist:"${artist.replace(/"/g, "")}"`;
+  const url2 = `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(query)}&fmt=json`;
+  try {
+    const res = await fetch(url2, {
+      headers: {
+        "User-Agent": "Convertibrate/1.0.0 ( russellabiaga@gmail.com )"
+      }
+    });
+    if (!res.ok) {
+      return null;
+    }
+    const json = await res.json();
+    if (json.recordings && json.recordings.length > 0) {
+      for (const rec of json.recordings) {
+        if (rec.releases && rec.releases.length > 0) {
+          for (const rel of rec.releases) {
+            if (rel.id) {
+              return rel.id;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+async function fetchCoverArtUrl(mbid) {
+  const url2 = `https://coverartarchive.org/release/${mbid}/front`;
+  try {
+    const res = await fetch(url2, {
+      method: "HEAD",
+      redirect: "follow"
+    });
+    if (res.ok) {
+      return res.url;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+async function downloadImageToTemp(url2) {
+  const res = await fetch(url2);
+  if (!res.ok) {
+    throw new Error(`Failed to download image: ${res.statusText}`);
+  }
+  const arrayBuffer = await res.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+  const tempDir = path.join(os$1.tmpdir(), "convertibrate_covers");
+  await promises$8.mkdir(tempDir, { recursive: true });
+  let ext = ".jpg";
+  const contentType = res.headers.get("content-type");
+  if (contentType == null ? void 0 : contentType.includes("png")) {
+    ext = ".png";
+  } else if (contentType == null ? void 0 : contentType.includes("webp")) {
+    ext = ".webp";
+  }
+  const tempPath = path.join(tempDir, `cover_${Date.now()}_${Math.floor(Math.random() * 1e4)}${ext}`);
+  await promises$8.writeFile(tempPath, buffer);
+  return tempPath;
+}
+async function embedCoverAndMetadata(params) {
+  const metadataArgs = [
+    "-metadata",
+    `title=${params.title}`,
+    "-metadata",
+    `artist=${params.artist}`,
+    "-metadata",
+    `album=${params.album}`
+  ];
+  if (params.lyrics) {
+    metadataArgs.push("-metadata", `lyrics=${params.lyrics}`);
+  }
+  const args = [
+    "-hide_banner",
+    "-v",
+    "error",
+    "-i",
+    params.inputAudioPath,
+    "-i",
+    params.coverImagePath,
+    "-map",
+    "0:0",
+    "-map",
+    "1:0",
+    "-c",
+    "copy",
+    "-id3v2_version",
+    "3",
+    "-metadata:s:v",
+    'title="Album cover"',
+    "-metadata:s:v",
+    'comment="Cover (front)"',
+    ...metadataArgs,
+    "-y",
+    params.outputPath
+  ];
+  return await new Promise((resolve, reject2) => {
+    const child = spawn(params.ffmpegPath, args, {
+      stdio: "ignore",
+      windowsHide: true
+    });
+    child.once("error", (err2) => reject2(err2));
+    child.once("close", (code2) => {
+      if (code2 === 0) {
+        resolve();
+      } else {
+        reject2(new Error(`ffmpeg metadata embedding failed with exit code ${code2}`));
+      }
+    });
+  });
+}
+async function runSpotifyConversion(context2) {
+  const summary = {
+    converted: 0,
+    converted_copy: 0,
+    converted_fallback: 0,
+    skipped: 0,
+    failed: 0,
+    canceled: 0,
+    renamed: 0,
+    overwritten: 0,
+    skipped_existing: 0
+  };
+  const historyJobs = [];
+  for (let idx = 0; idx < context2.jobs.length; idx++) {
+    const job = context2.jobs[idx];
+    console.log(`
+[Spotify Downloader ${idx + 1}/${context2.jobs.length}] Starting "${job.label}"`);
+    const outputPath = context2.resolvedOutputs.get(job.jobId);
+    if (!outputPath) {
+      console.warn(`[Spotify Downloader] Skipped "${job.label}" due to conflict policy.`);
+      summary.skipped += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Skipped",
+        detail: "Output skipped due to conflict policy."
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Skipped",
+        progress: 0,
+        detail: "Skipped existing output",
+        etaSeconds: 0
+      });
+      continue;
+    }
+    if (context2.signal.aborted) {
+      console.log(`[Spotify Downloader] Canceled by user before starting "${job.label}"`);
+      summary.canceled += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Canceled",
+        detail: "Canceled before start"
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Canceled",
+        progress: 0,
+        detail: "Canceled before start",
+        etaSeconds: 0
+      });
+      continue;
+    }
+    context2.onStatus({
+      jobId: job.jobId,
+      status: "Converting",
+      progress: 0,
+      detail: "Resolving high-res cover art",
+      etaSeconds: 0
+    });
+    let finalCoverUrl = job.coverUrl;
+    if (!finalCoverUrl || finalCoverUrl.includes("mosaic.scdn.co")) {
+      try {
+        const trackId = job.sourceUrl.replace(/^https:\/\/open\.spotify\.com\/track\//, "");
+        const meta = await resolveTrackIndividualMetadata({
+          artist: job.artist,
+          title: job.title,
+          trackId,
+          fallbackAlbum: job.album,
+          fallbackCover: ""
+        });
+        if (meta.coverUrl) {
+          finalCoverUrl = meta.coverUrl;
+          if (meta.album && meta.album !== job.album) {
+            job.album = meta.album;
+          }
+        }
+      } catch (err2) {
+        console.warn(`[Cover Art Resolve Notice] ${err2.message || err2}`);
+      }
+    }
+    if (!finalCoverUrl) {
+      try {
+        context2.onLog(`Searching MusicBrainz for "${job.artist} - ${job.title}"...`);
+        const mbid = await fetchMusicBrainzMbid(job.title, job.artist);
+        if (mbid) {
+          context2.onLog(`Found MusicBrainz MBID: ${mbid}. Fetching Cover Art Archive url...`);
+          const archiveUrl = await fetchCoverArtUrl(mbid);
+          if (archiveUrl) {
+            finalCoverUrl = archiveUrl;
+            context2.onLog(`Resolved Cover Art Archive URL: ${archiveUrl}`);
+          }
+        }
+      } catch (err2) {
+        console.warn(`[Spotify Cover Warning] ${err2.message || err2}`);
+        context2.onLog(`Cover art resolution warning: ${err2.message || err2}`);
+      }
+    }
+    if (context2.signal.aborted) continue;
+    let tempCoverPath = "";
+    if (finalCoverUrl) {
+      try {
+        context2.onLog(`Downloading cover art from: ${finalCoverUrl}`);
+        tempCoverPath = await downloadImageToTemp(finalCoverUrl);
+      } catch (err2) {
+        console.warn(`[Spotify Cover Download Warning] ${err2.message || err2}`);
+        context2.onLog(`Warning: Failed to download cover art. Falling back to default ID3 tagging. Error: ${err2.message}`);
+      }
+    }
+    if (context2.signal.aborted) {
+      if (tempCoverPath) await promises$8.unlink(tempCoverPath).catch(() => void 0);
+      continue;
+    }
+    context2.onStatus({
+      jobId: job.jobId,
+      status: "Converting",
+      progress: 10,
+      detail: "Downloading audio stream from YouTube",
+      etaSeconds: 0
+    });
+    const searchUrl = `ytsearch1:${job.artist} - ${job.title}`;
+    const tempAudioDir = path.join(os$1.tmpdir(), "convertibrate_spotify_temp");
+    await promises$8.mkdir(tempAudioDir, { recursive: true });
+    const tempAudioPath = path.join(tempAudioDir, `audio_${job.jobId}_${Date.now()}.mp3`);
+    console.log(`[Spotify yt-dlp] Searching & downloading YouTube audio for "${job.artist} - ${job.title}"`);
+    context2.onLog(`Searching YouTube for "${job.artist} - ${job.title}"`);
+    const ytResult = await runYoutubeJob({
+      ytDlpPath: context2.ytDlpPath,
+      ffmpegPath: context2.ffmpegPath,
+      sourceUrl: searchUrl,
+      targetExtension: ".mp3",
+      outputPath: tempAudioPath,
+      signal: context2.signal,
+      onProgress: ({ progress, etaSeconds, detail }) => {
+        const scaledProgress = 10 + progress * 0.75;
+        context2.onStatus({
+          jobId: job.jobId,
+          status: "Converting",
+          progress: Math.floor(scaledProgress),
+          detail: `YouTube: ${detail}`,
+          etaSeconds
+        });
+      }
+    });
+    if (ytResult.aborted || context2.signal.aborted) {
+      console.log(`[Spotify Downloader] Track "${job.label}" was canceled by user.`);
+      summary.canceled += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Canceled",
+        detail: "Canceled by user"
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Canceled",
+        progress: 0,
+        detail: "Canceled by user",
+        etaSeconds: 0
+      });
+      if (tempCoverPath) await promises$8.unlink(tempCoverPath).catch(() => void 0);
+      await promises$8.unlink(tempAudioPath).catch(() => void 0);
+      continue;
+    }
+    if (!ytResult.ok) {
+      console.error(`[Spotify Downloader Error] YouTube audio download failed for "${job.label}":`, ytResult.error);
+      summary.failed += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Failed",
+        detail: ytResult.error
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Failed",
+        progress: 0,
+        detail: ytResult.error,
+        etaSeconds: 0
+      });
+      context2.onLog(`Failed download for ${job.label}: ${ytResult.error}`);
+      if (tempCoverPath) await promises$8.unlink(tempCoverPath).catch(() => void 0);
+      continue;
+    }
+    context2.onStatus({
+      jobId: job.jobId,
+      status: "Converting",
+      progress: 90,
+      detail: "Embedding cover art and tags",
+      etaSeconds: 0
+    });
+    const settings = getSettings();
+    let plainLyricsToEmbed;
+    if (settings.download_lrc_files || settings.embed_lyrics) {
+      try {
+        context2.onLog(`Searching lyrics for "${job.artist} - ${job.title}"...`);
+        const lyrics = await fetchLyrics({
+          artist: job.artist,
+          title: job.title,
+          album: job.album,
+          duration: job.duration
+        });
+        if (lyrics.syncedLyrics && settings.download_lrc_files) {
+          const lrcPath = await saveLrcFile(outputPath, lyrics.syncedLyrics);
+          console.log(`[Spotify Lyrics] Saved synced lyrics (.lrc): "${lrcPath}"`);
+          context2.onLog(`Saved synchronized subtitles: ${path.basename(lrcPath)}`);
+        }
+        if (lyrics.plainLyrics && settings.embed_lyrics) {
+          plainLyricsToEmbed = lyrics.plainLyrics;
+          console.log(`[Spotify Lyrics] Embedding plain lyrics into tags for "${job.label}"`);
+        }
+      } catch (lyricsErr) {
+        console.warn(`[Spotify Lyrics Warning] Could not fetch lyrics for "${job.label}": ${lyricsErr.message || lyricsErr}`);
+      }
+    }
+    try {
+      if (tempCoverPath && existsSync(tempCoverPath)) {
+        console.log(`[Spotify Downloader] Embedding cover art into "${outputPath}"`);
+        context2.onLog(`Merging audio and cover art into final file: ${outputPath}`);
+        await embedCoverAndMetadata({
+          ffmpegPath: context2.ffmpegPath,
+          inputAudioPath: tempAudioPath,
+          coverImagePath: tempCoverPath,
+          title: job.title,
+          artist: job.artist,
+          album: job.album,
+          lyrics: plainLyricsToEmbed,
+          outputPath
+        });
+      } else {
+        console.log(`[Spotify Downloader] No cover art found. Saving track directly: ${outputPath}`);
+        context2.onLog(`No cover art to embed. Saving track directly: ${outputPath}`);
+        renameSync(tempAudioPath, outputPath);
+      }
+      summary.converted += 1;
+      summary.converted_fallback += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Done",
+        outputPath
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Done",
+        progress: 100,
+        detail: `Saved: ${path.basename(outputPath)}`,
+        etaSeconds: 0,
+        outputPath
+      });
+      console.log(`[Spotify Downloader Success] "${job.label}" saved to ${outputPath}`);
+      context2.onLog(`Successfully converted: ${job.label} -> ${path.basename(outputPath)}`);
+    } catch (err2) {
+      console.error(`[Spotify Downloader Error] ffmpeg tag embedding failed for "${job.label}":`, err2.message || err2);
+      summary.failed += 1;
+      historyJobs.push({
+        jobId: job.jobId,
+        label: job.label,
+        status: "Failed",
+        detail: err2.message || "ffmpeg tag embedding failed"
+      });
+      context2.onStatus({
+        jobId: job.jobId,
+        status: "Failed",
+        progress: 0,
+        detail: err2.message || "ffmpeg tag embedding failed",
+        etaSeconds: 0
+      });
+      context2.onLog(`ffmpeg error on ${job.label}: ${err2.message}`);
+    } finally {
+      if (tempCoverPath) await promises$8.unlink(tempCoverPath).catch(() => void 0);
+      await promises$8.unlink(tempAudioPath).catch(() => void 0);
+    }
+  }
+  console.log(`
+[Spotify Downloader Run Finished] Summary: Done: ${summary.converted}, Failed: ${summary.failed}, Skipped: ${summary.skipped}, Canceled: ${summary.canceled}
+`);
+  return { summary, historyJobs };
+}
 function buildHistoryEntry(params) {
   return {
     id: `run_${Date.now()}`,
@@ -45928,6 +46739,7 @@ function registerDownloadHandlers() {
     });
   });
   ipcMain.handle(IPC.YOUTUBE_START, async (event, request) => {
+    console.log("[IPC YouTube Start] Request received:", JSON.stringify(request, null, 2));
     const settings = getSettings();
     const tools = resolveTools(settings);
     if (!tools.ytDlpPath) {
@@ -45959,6 +46771,7 @@ function registerDownloadHandlers() {
           });
         };
         const sendLog = (message) => {
+          console.log(`[YouTube Log] ${message}`);
           const payload = {
             kind: "log",
             runId: request.runId,
@@ -46001,6 +46814,7 @@ function registerDownloadHandlers() {
           void shell.openPath(request.outputDir);
         }
       } catch (error2) {
+        console.error("[YouTube Error]", error2);
         const payload = {
           kind: "log",
           runId: request.runId,
@@ -46021,8 +46835,144 @@ function registerDownloadHandlers() {
             overwritten: 0,
             skipped_existing: 0
           },
-          jobs: [],
+          jobs: request.jobs.map((job) => ({
+            jobId: job.jobId,
+            label: job.label,
+            status: "Failed",
+            detail: error2 instanceof Error ? error2.message : "YouTube conversion failed unexpectedly."
+          })),
           mode: "youtube",
+          outputDir: request.outputDir
+        });
+      } finally {
+        finishRun(request.runId);
+      }
+    })();
+    return { accepted: true };
+  });
+  ipcMain.handle(IPC.SPOTIFY_EXTRACT, async (_event, request) => {
+    console.log(`[IPC Spotify Extract] Requested URL: "${request.url}"`);
+    try {
+      const settings = getSettings();
+      const jobs = await extractSpotifyJobs({
+        url: request.url,
+        clientId: settings.spotify_client_id,
+        clientSecret: settings.spotify_client_secret
+      });
+      console.log(`[IPC Spotify Extract] Finished extracting ${jobs.length} tracks successfully.`);
+      return jobs;
+    } catch (err2) {
+      console.error(`[IPC Spotify Extract Error] Failed extracting from "${request.url}":`, err2.message || err2);
+      if (err2.stack) {
+        console.error(err2.stack);
+      }
+      throw err2;
+    }
+  });
+  ipcMain.handle(IPC.SPOTIFY_START, async (event, request) => {
+    console.log("[IPC Spotify Start] Request received:", JSON.stringify(request, null, 2));
+    const settings = getSettings();
+    const tools = resolveTools(settings);
+    if (!tools.ytDlpPath) {
+      throw new Error("yt-dlp binary could not be resolved.");
+    }
+    if (!tools.ffmpegPath) {
+      throw new Error("ffmpeg binary could not be resolved.");
+    }
+    await promises$8.mkdir(request.outputDir, { recursive: true });
+    const preflight = await resolveOutputPaths(
+      event,
+      request.jobs.map((job) => ({
+        jobId: job.jobId,
+        label: job.label,
+        outputNameSource: `${job.title}.mp3`,
+        targetExtension: ".mp3"
+      })),
+      request.outputDir,
+      request.conflictPolicy
+    );
+    const controller = beginRun(request.runId);
+    void (async () => {
+      try {
+        const sendStatus = (payload) => {
+          emitConversionEvent(event, {
+            kind: "status",
+            runId: request.runId,
+            ...payload
+          });
+        };
+        const sendLog = (message) => {
+          console.log(`[Spotify Log] ${message}`);
+          const payload = {
+            kind: "log",
+            runId: request.runId,
+            message
+          };
+          emitConversionEvent(event, payload);
+        };
+        const result2 = await runSpotifyConversion({
+          runId: request.runId,
+          jobs: request.jobs,
+          outputDir: request.outputDir,
+          ytDlpPath: tools.ytDlpPath,
+          ffmpegPath: tools.ffmpegPath,
+          resolvedOutputs: preflight.outputs,
+          signal: controller.signal,
+          onStatus: sendStatus,
+          onLog: sendLog
+        });
+        result2.summary.renamed = preflight.renamed;
+        result2.summary.overwritten = preflight.overwritten;
+        result2.summary.skipped_existing = preflight.skippedExisting;
+        const donePayload = {
+          kind: "done",
+          runId: request.runId,
+          summary: result2.summary,
+          jobs: result2.historyJobs,
+          mode: "spotify",
+          outputDir: request.outputDir
+        };
+        emitConversionEvent(event, donePayload);
+        appendHistory({
+          id: `run_${Date.now()}`,
+          createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+          mode: "spotify",
+          outputDir: request.outputDir,
+          summary: result2.summary,
+          jobs: result2.historyJobs
+        });
+        if (settings.open_folder_on_complete) {
+          void shell.openPath(request.outputDir);
+        }
+      } catch (error2) {
+        console.error("[Spotify Error]", error2);
+        const payload = {
+          kind: "log",
+          runId: request.runId,
+          message: error2 instanceof Error ? error2.message : "Spotify conversion failed unexpectedly."
+        };
+        emitConversionEvent(event, payload);
+        emitConversionEvent(event, {
+          kind: "done",
+          runId: request.runId,
+          summary: {
+            converted: 0,
+            converted_copy: 0,
+            converted_fallback: 0,
+            skipped: 0,
+            failed: request.jobs.length,
+            canceled: 0,
+            renamed: 0,
+            overwritten: 0,
+            skipped_existing: 0
+          },
+          jobs: request.jobs.map((job) => ({
+            jobId: job.jobId,
+            label: job.label,
+            status: "Failed",
+            detail: error2 instanceof Error ? error2.message : "Spotify conversion failed unexpectedly."
+          })),
+          mode: "spotify",
           outputDir: request.outputDir
         });
       } finally {
@@ -46107,11 +47057,22 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
-      devTools: Boolean(VITE_DEV_SERVER_URL),
+      devTools: true,
       preload: path.join(__dirname$1, "preload.mjs")
     }
   });
   win.setMenuBarVisibility(false);
+  win.webContents.on("before-input-event", (event, input) => {
+    const isShortcut = input.key === "F12" || input.control && input.shift && input.key.toLowerCase() === "i" || input.meta && input.alt && input.key.toLowerCase() === "i";
+    if (isShortcut && input.type === "keyDown") {
+      if (win == null ? void 0 : win.webContents.isDevToolsOpened()) {
+        win == null ? void 0 : win.webContents.closeDevTools();
+      } else {
+        win == null ? void 0 : win.webContents.openDevTools({ mode: "detach" });
+      }
+      event.preventDefault();
+    }
+  });
   if (VITE_DEV_SERVER_URL) {
     win.loadURL(VITE_DEV_SERVER_URL);
   } else {
